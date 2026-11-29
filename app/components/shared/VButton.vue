@@ -2,6 +2,7 @@
   <component
     :is="tag"
     v-bind="tagAttrs"
+    :data-magnetic="magnetic ? '' : undefined"
     :class="[
       BASE_CLASSES,
       VARIANT_CLASSES[variant],
@@ -57,6 +58,15 @@ const tag = computed(() => {
 
 const isExternal = computed(
   () => !!props.href && /^(https?:)?\/\//.test(props.href),
+);
+
+// Primary / secondary buttons are gently pulled toward the cursor (plugins/interactions.client.ts)
+const magnetic = computed(
+  () =>
+    (props.variant === "primary" || props.variant === "secondary") &&
+    props.size !== "icon" &&
+    props.size !== "sm" &&
+    !props.disabled,
 );
 
 const tagAttrs = computed(() => {

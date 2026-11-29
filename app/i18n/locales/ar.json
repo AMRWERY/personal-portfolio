@@ -789,6 +789,14 @@
     "vCvDownload": {
       "downloadCV": "تحميل السيرة الذاتية"
     },
+    "sectionRail": {
+      "label": "أقسام الصفحة",
+      "intro": "المقدمة",
+      "work": "أعمال مختارة",
+      "capabilities": "القدرات",
+      "experience": "الخبرة",
+      "contact": "تواصل"
+    },
     "vScrollToTop": {
       "scrollToTop": "العودة للأعلى"
     },

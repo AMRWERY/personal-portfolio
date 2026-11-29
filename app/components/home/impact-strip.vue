@@ -19,10 +19,7 @@
             class="space-y-0.5 md:space-y-1"
           >
             <div
-              class="font-headline text-headline-md md:text-display-lg-mobile lg:text-headline-xl font-bold tracking-tight tabular-nums"
-              :class="
-                metric.highlight ? 'text-accent-ink' : 'text-text-primary'
-              "
+              class="font-headline text-headline-md md:text-display-lg-mobile lg:text-headline-xl font-bold tracking-tight tabular-nums text-accent-ink"
             >
               <!-- counts up when the strip scrolls into view, staggered left to right -->
               <VCountUp

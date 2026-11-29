@@ -790,6 +790,14 @@
     "vCvDownload": {
       "downloadCV": "Download CV"
     },
+    "sectionRail": {
+      "label": "Page sections",
+      "intro": "Intro",
+      "work": "Featured work",
+      "capabilities": "Capabilities",
+      "experience": "Experience",
+      "contact": "Contact"
+    },
     "vScrollToTop": {
       "scrollToTop": "Scroll to top"
     },

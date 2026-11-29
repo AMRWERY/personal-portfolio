@@ -3,6 +3,8 @@
     <div
       class="text-text-primary font-body antialiased min-h-screen selection:bg-accent selection:text-on-accent overflow-x-clip pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0 transition-colors duration-(--duration-standard)"
     >
+      <ScrollProgress />
+
       <Header :active-route="activeRoute" />
 
       <main>

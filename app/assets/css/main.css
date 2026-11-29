@@ -268,7 +268,7 @@
 @utility transition-ui {
   transition-property:
     color, background-color, border-color, text-decoration-color, box-shadow,
-    opacity, translate, scale, rotate, --sheen-alpha, --sheen-size;
+    opacity, translate, scale, rotate, --sheen-alpha, --sheen-size, --glow-alpha;
   transition-timing-function: var(--tw-ease, var(--ease-standard));
   transition-duration: var(--tw-duration, var(--duration-standard));
 }
@@ -611,4 +611,43 @@ html {
    .bg-surface brightens at the same time. */
 @utility card-hover {
   @apply transition-ui duration-(--duration-standard) ease-standard hover:border-accent hover:-translate-y-1 hover:shadow-xl;
+}
+
+/* Cursor-follow glow: plugins/interactions.client.ts sets --mx / --my while a
+   card is hovered; the glow fades in via the shared transition-ui utility. */
+@property --glow-alpha {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.card-hover,
+.glow-card {
+  --glow-rgb: 86 180 248;
+  background-image: radial-gradient(
+    16rem circle at var(--mx, 50%) var(--my, 50%),
+    rgb(var(--glow-rgb) / var(--glow-alpha)),
+    transparent 70%
+  );
+}
+
+.dark .card-hover,
+.dark .glow-card {
+  --glow-rgb: 190 220 255;
+  background-image:
+    radial-gradient(
+      16rem circle at var(--mx, 50%) var(--my, 50%),
+      rgb(var(--glow-rgb) / var(--glow-alpha)),
+      transparent 70%
+    ),
+    linear-gradient(
+      225deg,
+      rgb(190 220 255 / var(--sheen-alpha)),
+      transparent var(--sheen-size)
+    );
+}
+
+.card-hover:hover,
+.glow-card:hover {
+  --glow-alpha: 0.16;
 }

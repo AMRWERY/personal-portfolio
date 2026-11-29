@@ -1,16 +1,18 @@
 <template>
   <div>
-    <hero-section />
+    <div id="section-hero"><hero-section /></div>
 
     <impact-strip />
 
-    <featured-work-section />
+    <div id="section-work"><featured-work-section /></div>
 
-    <capabilities-section />
+    <div id="section-capabilities"><capabilities-section /></div>
 
-    <experience-preview-section />
+    <div id="section-experience"><experience-preview-section /></div>
 
-    <skills-and-contact-section />
+    <div id="section-contact"><skills-and-contact-section /></div>
+
+    <section-rail />
   </div>
 </template>
 
