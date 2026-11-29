@@ -50,7 +50,12 @@
       >
         <LazyVAppIcon name="lucide:check" class="w-3 h-3 md:w-3.5 md:h-3.5" />
       </span>
-      <span>{{ t(option.label) }} ({{ option.count }})</span>
+      <span
+        >{{ t(option.label)
+        }}<template v-if="option.value === 'all' || modelValue === option.value">
+          ({{ option.count }})</template
+        ></span
+      >
     </button>
   </div>
 </template>
