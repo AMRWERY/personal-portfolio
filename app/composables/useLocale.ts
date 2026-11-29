@@ -14,11 +14,33 @@ export const useLocale = () => {
   /** Crossfades between languages so the dir/lang flip is never seen as a jump. */
   const toggleLocale = async () => {
     const next: Locale = locale.value === "en" ? "ar" : "en";
-    await withViewTransition(async () => {
+    const keepScroll = useState("keepScrollOnLocale", () => false);
+    const nuxtApp = useNuxtApp();
+    const anchor = captureScrollAnchor();
+    const restore = () => restoreScrollAnchor(anchor);
+
+    // The page swaps after its out-in transition; restore again once it has
+    const done = new Promise<void>((resolve) => {
+      nuxtApp.hooks.hookOnce("page:transition:finish", () => {
+        restore();
+        resolve();
+      });
+      setTimeout(resolve, 1500);
+    });
+
+    keepScroll.value = true;
+    try {
+      await withViewTransition(async () => {
         await setLocale(next);
         const path = switchLocalePath(next);
         if (path) await navigateTo(path);
+        await nextTick();
+        restore();
       });
+      await done;
+    } finally {
+      keepScroll.value = false;
+    }
   };
 
   return { locale, t, toggleLocale };
