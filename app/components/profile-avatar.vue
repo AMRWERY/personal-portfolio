@@ -21,11 +21,11 @@
   <!-- Editorial 4:5 portrait (Home hero + About). Same photo, same crop, only the size differs. -->
   <div
     v-else
-    class="relative aspect-4/5 rounded-2xl bg-surface border border-border shadow-xl overflow-hidden"
+    class="relative aspect-4/5 max-w-full rounded-2xl dark:rounded-none overflow-hidden dark:overflow-visible"
     :class="
       size === 'md'
-        ? 'w-60 sm:w-72 md:w-[420px] lg:w-64 xl:w-80 2xl:w-[22rem]'
-        : 'w-64 sm:w-[300px] md:w-[400px] lg:w-[340px]'
+        ? 'w-72 sm:w-96 md:w-[480px] lg:w-80 xl:w-96 2xl:w-[26rem]'
+        : 'w-80 sm:w-[380px] md:w-[480px] lg:w-[440px]'
     "
   >
     <img
@@ -37,7 +37,7 @@
       decoding="async"
       :loading="size === 'md' ? 'lazy' : 'eager'"
       :fetchpriority="size === 'md' ? 'auto' : 'high'"
-      class="absolute inset-0 w-full h-full object-cover [object-position:78%_top]"
+      class="absolute inset-0 w-full h-full object-cover [object-position:78%_top] dark:mix-blend-screen"
       @error="hasImageError = true"
     />
 

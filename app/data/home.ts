@@ -12,7 +12,7 @@ import { getProjectBySlug } from "~/data/work";
 export const PROFILE = {
   "name": "Amr Mohamed",
   "monogram": "AM",
-  "avatarSrc": "/img/personal-photo.gif",
+  "avatarSrc": "/img/personal-photo-ii.png",
   "email": "amrmounir2@gmail.com",
   "phone": "+201022655742",
   "phoneDisplay": "+20 102 265 5742",
@@ -64,6 +64,7 @@ export const HERO_COPY = {
   "supporting": "content.heroCopy.supporting",
   "primaryCta": "content.heroCopy.primaryCta",
   "secondaryCta": "content.heroCopy.secondaryCta",
+  "hireMe": "content.heroCopy.hireMe",
   "location": "content.heroCopy.location"
 };
 

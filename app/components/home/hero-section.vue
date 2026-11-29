@@ -68,6 +68,14 @@
             />
           </LazyVButton>
 
+          <LazyVButton
+            to="/contact"
+            variant="secondary"
+            class="w-full lg:w-auto sm:col-span-2 lg:col-span-1 md:py-4 md:text-body-md lg:py-3 lg:text-label-md"
+          >
+            <span>{{ t(HERO_COPY.hireMe) }}</span>
+          </LazyVButton>
+
           <LazyVCvDownload />
         </div>
 
