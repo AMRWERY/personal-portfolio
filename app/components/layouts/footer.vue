@@ -58,19 +58,6 @@
       >
         <div class="flex flex-wrap items-center justify-center gap-4">
           <span>© {{ currentYear }} {{ PROFILE.name }}</span>
-          <nav
-            :aria-label="t('ui.footer.footerNavigation')"
-            class="flex items-center gap-4"
-          >
-            <nuxt-link-locale
-              v-for="item in NAV_ITEMS"
-              :key="item.key"
-              :to="item.to"
-              class="hover:text-text-primary transition-colors inline-flex items-center min-h-11 lg:pointer-fine:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
-            >
-              {{ t(item.label) }}
-            </nuxt-link-locale>
-          </nav>
         </div>
       </div>
     </div>
@@ -78,7 +65,7 @@
 </template>
 
 <script lang="ts" setup>
-import { NAV_ITEMS, PROFILE } from "~/data/home";
+import { PROFILE } from "~/data/home";
 
 const { locale, t } = useLocale();
 

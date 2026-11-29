@@ -96,13 +96,18 @@
           />
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3">
+        <div
+          class="flex flex-col items-center gap-1 sm:flex-row sm:flex-wrap sm:justify-between sm:gap-3"
+        >
           <LazyVButton :to="`/work/${project.slug}`" variant="ghost">
             {{ t("ui.workProjectCard.viewCaseStudy") }}
             <LazyVAppIcon name="lucide:arrow-right" class="icon-arrow" />
           </LazyVButton>
 
-          <div v-if="liveLinks.length" class="flex items-center gap-4">
+          <div
+            v-if="liveLinks.length"
+            class="flex flex-wrap items-center justify-center gap-x-4"
+          >
             <a
               v-for="link in liveLinks"
               :key="link.href"
@@ -111,7 +116,7 @@
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-1 min-h-11 min-w-11 lg:pointer-fine:min-h-0 lg:pointer-fine:min-w-0 text-label-sm font-medium text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
             >
-              <span>{{ t(link.label) }}</span>
+              <span>{{ link.host }}</span>
               <LazyVAppIcon
                 name="lucide:external-link"
                 class="w-3.5 h-3.5"
@@ -138,7 +143,19 @@ const { t } = useLocale();
 const props = defineProps<WorkProjectCardProps>();
 
 // Repositories are shown on the case-study page only; cards keep live links.
+const hostOf = (href: string): string => {
+  try {
+    return new URL(href).hostname.replace(/^www./, "");
+  } catch {
+    return href;
+  }
+};
+
+// Live links are labelled with their own address, e.g. "toyota.com.eg"
 const liveLinks = computed(() =>
-  props.project.links.filter((link) => link.kind !== "repo").slice(0, 2),
+  props.project.links
+    .filter((link) => link.kind !== "repo")
+    .slice(0, 2)
+    .map((link) => ({ ...link, host: hostOf(link.href) })),
 );
 </script>
