@@ -762,8 +762,8 @@
     "featuredWorkSection": {
       "portfolioHighlights": "أبرز الأعمال",
       "featuredWork": "أعمال مختارة",
-      "all15": "كل الأعمال (15)",
-      "viewAll15Projects": "عرض جميع المشاريع (15)"
+      "allCount": "كل الأعمال ({count})",
+      "viewAllProjects": "عرض جميع المشاريع ({count})"
     },
     "skillsAndContactSection": {
       "technologyFocus": "التقنيات الأساسية",

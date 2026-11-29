@@ -19,9 +19,11 @@
       </div>
 
       <LazyVButton to="/work" variant="ghost">
-        <span class="md:hidden">{{ t("ui.featuredWorkSection.all15") }}</span>
+        <span class="md:hidden">{{
+          t("ui.featuredWorkSection.allCount", { count: totalProjects })
+        }}</span>
         <span class="hidden md:inline">{{
-          t("ui.featuredWorkSection.viewAll15Projects")
+          t("ui.featuredWorkSection.viewAllProjects", { count: totalProjects })
         }}</span>
         <LazyVAppIcon
           name="lucide:arrow-right"
@@ -44,8 +46,11 @@
 
 <script lang="ts" setup>
 import { FEATURED_PROJECTS } from "~/data/home";
+import { WORK_PROJECTS } from "~/data/work";
 
 const { t } = useLocale();
+
+const totalProjects = WORK_PROJECTS.length;
 
 const sectionRef = ref<HTMLElement | null>(null);
 

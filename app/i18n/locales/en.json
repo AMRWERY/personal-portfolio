@@ -762,8 +762,8 @@
     "featuredWorkSection": {
       "portfolioHighlights": "PORTFOLIO HIGHLIGHTS",
       "featuredWork": "Featured work",
-      "all15": "All 15",
-      "viewAll15Projects": "View all 15 projects"
+      "allCount": "All {count}",
+      "viewAllProjects": "View all {count} projects"
     },
     "skillsAndContactSection": {
       "technologyFocus": "TECHNOLOGY FOCUS",
