@@ -102,30 +102,24 @@
             <LazyVAppIcon name="lucide:arrow-right" class="icon-arrow" />
           </LazyVButton>
 
-          <div v-if="project.links.length" class="flex items-center gap-4">
+          <div v-if="liveLinks.length" class="flex items-center gap-4">
             <a
-              v-for="link in project.links.slice(0, 2)"
+              v-for="link in liveLinks"
               :key="link.href"
               :href="link.href"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center gap-1 min-h-11 min-w-11 lg:pointer-fine:min-h-0 lg:pointer-fine:min-w-0 text-label-sm font-medium text-text-secondary hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
             >
-              <LazyVAppIcon
-                v-if="link.kind === 'repo'"
-                name="lucide:github"
-                class="w-3.5 h-3.5"
-              />
               <span>{{ t(link.label) }}</span>
               <LazyVAppIcon
-                v-if="link.kind !== 'repo'"
                 name="lucide:external-link"
                 class="w-3.5 h-3.5"
               />
             </a>
           </div>
           <span
-            v-else-if="project.privateNote"
+            v-else-if="!project.links.length && project.privateNote"
             class="text-label-sm text-text-secondary italic"
           >
             {{ t(project.privateNote) }}
@@ -141,5 +135,10 @@ import type { WorkProjectCardProps } from "~/types/work";
 
 const { t } = useLocale();
 
-defineProps<WorkProjectCardProps>();
+const props = defineProps<WorkProjectCardProps>();
+
+// Repositories are shown on the case-study page only; cards keep live links.
+const liveLinks = computed(() =>
+  props.project.links.filter((link) => link.kind !== "repo").slice(0, 2),
+);
 </script>
