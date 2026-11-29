@@ -66,9 +66,19 @@ export const HERO_COPY = {
   "location": "content.heroCopy.location"
 };
 
+/** Career start (April 2023); the experience figure updates itself every year. */
+const CAREER_START = new Date(2023, 3, 1);
+
+export const YEARS_OF_EXPERIENCE = (() => {
+  const now = new Date();
+  let years = now.getFullYear() - CAREER_START.getFullYear();
+  if (now < new Date(now.getFullYear(), CAREER_START.getMonth(), 1)) years -= 1;
+  return Math.max(years, 1);
+})();
+
 export const IMPACT_METRICS: ImpactMetric[] = [
   {
-    "value": "3+",
+    "value": `${YEARS_OF_EXPERIENCE}+`,
     "label": "content.impactMetrics.0.label",
     "context": "content.impactMetrics.0.context",
     "highlight": true

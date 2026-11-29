@@ -25,7 +25,7 @@
 
         <VWordReveal
           class="font-body text-body-md lg:text-body-lg text-text-secondary max-w-2xl font-light leading-relaxed text-pretty"
-          :text="t(HERO_COPY.supporting)"
+          :text="t(HERO_COPY.supporting, { years: YEARS_OF_EXPERIENCE })"
         />
 
         <!-- Mobile inline location -->
@@ -83,7 +83,7 @@
 </template>
 
 <script lang="ts" setup>
-import { HERO_COPY, PROFILE } from "~/data/home";
+import { HERO_COPY, PROFILE, YEARS_OF_EXPERIENCE } from "~/data/home";
 
 const { locale, t } = useLocale();
 </script>

@@ -27,7 +27,7 @@
     "heroCopy": {
       "greeting": "Hi, I am",
       "headline": "I build thoughtful web experiences with Vue.js & Nuxt.js.",
-      "supporting": "Frontend Developer with 3+ years of experience building production websites, e-commerce platforms, and admin dashboards. Focused on Vue.js, Nuxt.js, TypeScript, reusable UI, and reliable API integration.",
+      "supporting": "Frontend Developer with {years}+ years of experience building production websites, e-commerce platforms, and admin dashboards. Focused on Vue.js, Nuxt.js, TypeScript, reusable UI, and reliable API integration.",
       "primaryCta": "Explore my work",
       "secondaryCta": "Get in touch",
       "location": "Based in Cairo, Egypt",
@@ -119,7 +119,7 @@
     "aboutIntro": {
       "eyebrow": "ABOUT",
       "title": "A little about how I build.",
-      "bio": "I'm Amr Mohamed, a frontend developer based in Cairo, Egypt. I have 3+ years of experience building Vue.js and Nuxt.js applications, from customer-facing websites and e-commerce storefronts to admin dashboards. I focus on maintainable interfaces, reusable components, API integration, and accessible Arabic/English experiences.",
+      "bio": "I'm Amr Mohamed, a frontend developer based in Cairo, Egypt. I have {years}+ years of experience building Vue.js and Nuxt.js applications, from customer-facing websites and e-commerce storefronts to admin dashboards. I focus on maintainable interfaces, reusable components, API integration, and accessible Arabic/English experiences.",
       "facts": {
         "0": {
           "text": "Cairo, Egypt"
@@ -835,7 +835,7 @@
     },
     "aboutPage": {
       "aboutAmrMohamed": "About {'|'} Amr Mohamed",
-      "frontendDeveloperInCairoWith": "Frontend developer in Cairo with 3+ years building Vue.js and Nuxt.js applications: websites, e-commerce storefronts, and admin dashboards.",
+      "frontendDeveloperInCairoWith": "Frontend developer in Cairo with {years}+ years building Vue.js and Nuxt.js applications: websites, e-commerce storefronts, and admin dashboards.",
       "collaborate": "COLLABORATE",
       "letsBuildSomethingReliableTogether": "Let's build something reliable together.",
       "whetherYouHaveAnUpcoming": "Whether you have an upcoming project, need frontend consulting, or are hiring for a Vue.js/Nuxt.js role, I'd love to connect."

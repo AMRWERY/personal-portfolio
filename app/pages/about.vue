@@ -19,11 +19,16 @@
 </template>
 
 <script lang="ts" setup>
+import { YEARS_OF_EXPERIENCE } from "~/data/home";
+
 const { t } = useLocale();
 
 usePageSeo({
   title: () => t("ui.aboutPage.aboutAmrMohamed"),
-  description: () => t("ui.aboutPage.frontendDeveloperInCairoWith"),
+  description: () =>
+    t("ui.aboutPage.frontendDeveloperInCairoWith", {
+      years: YEARS_OF_EXPERIENCE,
+    }),
   type: "profile",
   jsonLd: (abs) => [
     {

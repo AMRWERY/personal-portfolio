@@ -18,7 +18,7 @@
 
         <VWordReveal
           class="text-body-sm md:text-body-lg text-text-secondary max-w-2xl font-light leading-relaxed text-pretty"
-          :text="t(ABOUT_INTRO.bio)"
+          :text="t(ABOUT_INTRO.bio, { years: YEARS_OF_EXPERIENCE })"
         />
 
         <ul
@@ -50,7 +50,7 @@
 </template>
 
 <script lang="ts" setup>
-import { PROFILE } from "~/data/home";
+import { PROFILE, YEARS_OF_EXPERIENCE } from "~/data/home";
 import { ABOUT_INTRO } from "~/data/about";
 
 const { t } = useLocale();

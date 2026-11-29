@@ -54,7 +54,7 @@
       </div>
 
       <div
-        class="pt-6 border-t border-border/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-label-sm text-text-muted"
+        class="pt-6 border-t border-border/70 flex flex-col sm:flex-row items-center justify-center gap-4 text-label-sm text-text-muted"
       >
         <div class="flex flex-wrap items-center justify-center gap-4">
           <span>© {{ currentYear }} {{ PROFILE.name }}</span>
