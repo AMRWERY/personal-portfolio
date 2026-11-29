@@ -37,25 +37,25 @@
 }
 
 .dark {
-  --bg: #0b1017;
-  --surface: rgb(17 25 35 / 0.5);
-  --surface-elevated: rgb(23 34 49 / 0.55);
-  --border-subtle: #263445;
-  --text-primary: #f3f6fa;
-  --text-secondary: #a5b1c0;
-  --text-muted: #718095;
-  --accent-ink: #56b4f8;
-  --accent-soft: #142d42;
+  /* Deep navy glass: near-black base, hairline borders, steel-blue light */
+  --bg: #02050c;
+  --surface: rgb(255 255 255 / 0.035);
+  --surface-elevated: rgb(255 255 255 / 0.06);
+  --border-subtle: rgb(255 255 255 / 0.1);
+  --text-primary: #f1f5fb;
+  --text-secondary: #9aa8ba;
+  --text-muted: #667487;
+  --accent-ink: #6bb8ee;
+  --accent-soft: rgb(40 120 190 / 0.2);
   --warning: #e8b45d;
   --success: #48b987;
 
   --grid-dot: rgb(243 246 250 / 0.07);
 
   --page-gradient:
-    radial-gradient(60rem 40rem at 90% -10%, rgb(86 180 248 / 0.2), transparent 60%),
-    radial-gradient(50rem 36rem at -10% 35%, rgb(139 108 247 / 0.14), transparent 60%),
-    radial-gradient(55rem 40rem at 100% 85%, rgb(52 211 190 / 0.1), transparent 60%),
-    linear-gradient(180deg, #0b1017 0%, #0d1522 55%, #10101f 100%);
+    radial-gradient(48rem 34rem at 88% -8%, rgb(70 140 215 / 0.28), transparent 62%),
+    radial-gradient(40rem 30rem at 8% 100%, rgb(20 70 140 / 0.18), transparent 65%),
+    linear-gradient(180deg, #02050c 0%, #040a16 60%, #030812 100%);
 }
 
 /* Semantic tokens bound dynamically via @theme inline */
@@ -577,4 +577,12 @@ html {
 
 @utility transition-fast {
   @apply transition-ui duration-(--duration-fast) ease-standard;
+}
+/* Dark glass panels: a soft steel-blue sheen catching the top-right corner */
+.dark .bg-surface {
+  background-image: linear-gradient(
+    225deg,
+    rgb(110 165 235 / 0.16),
+    transparent 45%
+  );
 }

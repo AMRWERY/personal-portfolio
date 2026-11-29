@@ -87,7 +87,7 @@ const BASE_CLASSES =
 
 const VARIANT_CLASSES: Record<Variant, string> = {
   primary:
-    "font-semibold bg-accent text-on-accent shadow-md shadow-accent/10 hover:brightness-110 hover:-translate-y-px active:translate-y-0 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "font-semibold bg-accent text-on-accent shadow-md shadow-accent/10 dark:bg-linear-to-b dark:from-[#2384d2] dark:to-[#0b4f8c] dark:text-white dark:border dark:border-white/15 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_6px_20px_-8px_rgb(30_120_210/0.7)] hover:brightness-110 hover:-translate-y-px active:translate-y-0 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
   secondary:
     "font-medium bg-surface-elevated text-text-primary border border-border hover:border-accent hover:text-accent-ink hover:-translate-y-px active:translate-y-0",
   outline:
