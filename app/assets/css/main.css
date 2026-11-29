@@ -19,6 +19,15 @@
   --warning: #9a6309;
   --success: #1c7c54;
 
+  --grid-dot: rgb(11 16 23 / 0.09);
+
+  /* Page backdrop: soft translucent colour glows over a vertical gradient */
+  --page-gradient:
+    radial-gradient(60rem 40rem at 90% -10%, rgb(86 180 248 / 0.22), transparent 60%),
+    radial-gradient(50rem 36rem at -10% 35%, rgb(139 108 247 / 0.14), transparent 60%),
+    radial-gradient(55rem 40rem at 100% 85%, rgb(52 211 190 / 0.14), transparent 60%),
+    linear-gradient(180deg, #f7f9fc 0%, #eaf1fa 55%, #f3f0fb 100%);
+
   /* Motion duration variables */
   --duration-fast: 140ms;
   --duration-standard: 200ms;
@@ -38,6 +47,14 @@
   --accent-soft: #142d42;
   --warning: #e8b45d;
   --success: #48b987;
+
+  --grid-dot: rgb(243 246 250 / 0.07);
+
+  --page-gradient:
+    radial-gradient(60rem 40rem at 90% -10%, rgb(86 180 248 / 0.2), transparent 60%),
+    radial-gradient(50rem 36rem at -10% 35%, rgb(139 108 247 / 0.14), transparent 60%),
+    radial-gradient(55rem 40rem at 100% 85%, rgb(52 211 190 / 0.1), transparent 60%),
+    linear-gradient(180deg, #0b1017 0%, #0d1522 55%, #10101f 100%);
 }
 
 /* Semantic tokens bound dynamically via @theme inline */
@@ -151,6 +168,28 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: var(--bg);
+    background-image: var(--page-gradient);
+    background-attachment: fixed;
+  }
+
+  /* Fine dot grid over the gradient, fading out toward the edges */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(
+      var(--grid-dot) 1px,
+      transparent 1px
+    );
+    background-size: 28px 28px;
+    mask-image: radial-gradient(
+      ellipse 80% 70% at 50% 30%,
+      #000 20%,
+      transparent 75%
+    );
   }
 
   /* Reset letter-spacing in Arabic RTL so glyphs stay connected cleanly */

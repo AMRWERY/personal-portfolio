@@ -1,6 +1,6 @@
 <template>
   <footer
-    class="border-t border-border bg-background py-10 lg:py-12 transition-colors duration-(--duration-standard)"
+    class="border-t border-border bg-background/40 backdrop-blur-sm py-10 lg:py-12 transition-colors duration-(--duration-standard)"
   >
     <div class="max-w-(--container-max) mx-auto px-5 lg:px-12 space-y-8">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6">
