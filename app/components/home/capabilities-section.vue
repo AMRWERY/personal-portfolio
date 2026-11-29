@@ -26,7 +26,7 @@
         <div
           v-for="item in CAPABILITIES"
           :key="item.id"
-          class="p-4 md:p-6 rounded-xl md:rounded-2xl border border-border bg-surface transition-ui duration-(--duration-fast) hover:border-border/80 flex md:block items-start gap-3"
+          class="p-4 md:p-6 rounded-xl md:rounded-2xl border border-border bg-surface card-hover flex md:block items-start gap-3"
         >
           <div
             class="md:w-10 md:h-10 md:rounded-xl md:bg-accent-soft md:border md:border-accent/30 text-accent-ink flex items-center justify-center md:mb-4 shrink-0 mt-0.5 md:mt-0"

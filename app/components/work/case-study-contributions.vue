@@ -17,7 +17,7 @@
       <div
         v-for="item in contributions"
         :key="item.title"
-        class="flex items-start gap-4 p-4 md:p-5 rounded-xl border border-border bg-surface"
+        class="flex items-start gap-4 p-4 md:p-5 rounded-xl border border-border bg-surface card-hover"
       >
         <div
           class="hidden md:flex w-8 h-8 rounded-lg bg-accent-soft text-accent-ink items-center justify-center shrink-0 mt-0.5"

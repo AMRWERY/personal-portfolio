@@ -38,7 +38,7 @@
         />
 
         <div
-          class="p-4 md:p-8 rounded-xl md:rounded-2xl border border-border bg-surface space-y-3 md:space-y-4"
+          class="p-4 md:p-8 rounded-xl md:rounded-2xl border border-border bg-surface card-hover space-y-3 md:space-y-4"
         >
           <div
             class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 md:border-b border-border md:pb-4"

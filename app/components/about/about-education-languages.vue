@@ -7,7 +7,7 @@
     <div class="reveal-stagger grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-8">
       <!-- Education -->
       <div
-        class="p-4 md:p-8 rounded-xl md:rounded-2xl border border-border bg-surface space-y-2 md:space-y-4"
+        class="p-4 md:p-8 rounded-xl md:rounded-2xl border border-border bg-surface card-hover space-y-2 md:space-y-4"
       >
         <div class="flex items-center gap-3">
           <div
@@ -44,7 +44,7 @@
 
       <!-- Languages -->
       <div
-        class="p-4 md:p-8 rounded-xl md:rounded-2xl border border-border bg-surface space-y-2 md:space-y-4"
+        class="p-4 md:p-8 rounded-xl md:rounded-2xl border border-border bg-surface card-hover space-y-2 md:space-y-4"
       >
         <div class="flex items-center gap-3">
           <div

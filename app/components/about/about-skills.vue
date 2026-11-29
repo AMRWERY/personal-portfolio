@@ -30,7 +30,7 @@
         <div
           v-for="group in ABOUT_SKILLS.groups"
           :key="group.id"
-          class="p-4 md:p-6 rounded-xl md:rounded-2xl border border-border bg-surface space-y-2 md:space-y-3"
+          class="p-4 md:p-6 rounded-xl md:rounded-2xl border border-border bg-surface card-hover space-y-2 md:space-y-3"
         >
           <h3
             class="font-headline text-body-md md:text-title-lg font-bold text-text-primary flex items-center gap-2"

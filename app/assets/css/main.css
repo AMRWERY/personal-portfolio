@@ -605,3 +605,10 @@ html {
   --sheen-alpha: 0.5;
   --sheen-size: 75%;
 }
+
+/* Interactive card: lifts, outlines in the accent colour and gains a shadow on
+   hover (same motion as the work cards). In dark mode the corner sheen from
+   .bg-surface brightens at the same time. */
+@utility card-hover {
+  @apply transition-ui duration-(--duration-standard) ease-standard hover:border-accent hover:-translate-y-1 hover:shadow-xl;
+}

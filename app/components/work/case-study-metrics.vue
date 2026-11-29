@@ -20,7 +20,7 @@
       <div
         v-for="(item, index) in metrics"
         :key="item.label"
-        class="p-3 md:p-5 rounded-lg md:rounded-xl border border-border bg-surface-elevated md:bg-surface"
+        class="p-3 md:p-5 rounded-lg md:rounded-xl border border-border bg-surface-elevated md:bg-surface card-hover"
       >
         <div
           class="font-headline text-headline-md md:text-headline-xl font-bold tabular-nums"
