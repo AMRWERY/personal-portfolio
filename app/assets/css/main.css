@@ -268,7 +268,7 @@
 @utility transition-ui {
   transition-property:
     color, background-color, border-color, text-decoration-color, box-shadow,
-    opacity, translate, scale, rotate;
+    opacity, translate, scale, rotate, --sheen-alpha, --sheen-size;
   transition-timing-function: var(--tw-ease, var(--ease-standard));
   transition-duration: var(--tw-duration, var(--duration-standard));
 }
@@ -578,11 +578,30 @@ html {
 @utility transition-fast {
   @apply transition-ui duration-(--duration-fast) ease-standard;
 }
-/* Dark glass panels: a soft steel-blue sheen catching the top-right corner */
+/* Dark glass panels: a steel-blue sheen in the top-right corner that
+   brightens to white and spreads when the card is hovered. The glow animates
+   through the shared `transition-ui` utility, so cards using it fade in/out. */
+@property --sheen-alpha {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.16;
+}
+
+@property --sheen-size {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 45%;
+}
+
 .dark .bg-surface {
   background-image: linear-gradient(
     225deg,
-    rgb(110 165 235 / 0.16),
-    transparent 45%
+    rgb(190 220 255 / var(--sheen-alpha)),
+    transparent var(--sheen-size)
   );
+}
+
+.dark .bg-surface:hover {
+  --sheen-alpha: 0.5;
+  --sheen-size: 75%;
 }
