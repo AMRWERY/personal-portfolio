@@ -40,7 +40,7 @@
       <!-- Portrait Block: Right 5 Cols (Spanning 2 Rows) on Desktop.
            On mobile it becomes a faded backdrop behind the whole hero. -->
       <div
-        class="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 flex justify-center lg:justify-end lg:pt-0 animate-hero-avatar max-lg:absolute max-lg:inset-x-0 max-lg:top-0 max-lg:-z-10 max-lg:h-full max-lg:items-start max-lg:overflow-hidden max-lg:opacity-30 max-lg:pointer-events-none max-lg:[mask-image:linear-gradient(to_bottom,#000_55%,transparent)]"
+        class="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 flex justify-center lg:justify-end lg:pt-0 animate-hero-avatar max-lg:absolute max-lg:inset-x-0 max-lg:top-0 max-lg:-z-10 max-lg:h-full max-lg:items-start max-lg:overflow-hidden max-lg:opacity-15 max-lg:pointer-events-none max-lg:[mask-image:linear-gradient(to_bottom,#000_55%,transparent)]"
       >
         <profile-avatar
           variant="hero"
