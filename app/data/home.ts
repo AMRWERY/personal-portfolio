@@ -6,6 +6,7 @@ import type {
   ImpactMetric,
   NavItem,
 } from "~/types/portfolio";
+import { CASE_STUDIES } from "~/data/case-studies";
 import { getProjectBySlug } from "~/data/work";
 
 export const PROFILE = {
@@ -76,6 +77,13 @@ export const YEARS_OF_EXPERIENCE = (() => {
   return Math.max(years, 1);
 })();
 
+/**
+ * Project figures are read from the case studies so the home strip can never
+ * drift from the numbers shown on /work/[slug]; edit them in data/case-studies.ts.
+ */
+const caseMetric = (slug: string, index: number): string =>
+  CASE_STUDIES[slug]?.metrics?.[index]?.value ?? "";
+
 export const IMPACT_METRICS: ImpactMetric[] = [
   {
     "value": `${YEARS_OF_EXPERIENCE}+`,
@@ -84,17 +92,17 @@ export const IMPACT_METRICS: ImpactMetric[] = [
     "highlight": true
   },
   {
-    "value": "30",
+    "value": caseMetric("marca-store", 1),
     "label": "content.impactMetrics.1.label",
     "context": "content.impactMetrics.1.context"
   },
   {
-    "value": "46",
+    "value": caseMetric("marca-store", 2),
     "label": "content.impactMetrics.2.label",
     "context": "content.impactMetrics.2.context"
   },
   {
-    "value": "100+",
+    "value": caseMetric("gym-management", 0),
     "label": "content.impactMetrics.3.label",
     "context": "content.impactMetrics.3.context"
   }
