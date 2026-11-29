@@ -90,7 +90,7 @@
 
         <div
           v-if="secondaryLinks.length"
-          class="grid grid-cols-2 gap-2 sm:contents"
+          class="grid grid-cols-1 gap-2 sm:contents"
         >
           <LazyVButton
             v-for="link in secondaryLinks"
