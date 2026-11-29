@@ -30,7 +30,7 @@
       <ul
         v-if="open"
         id="cv-download-list"
-        class="absolute start-0 top-full mt-2 z-30 w-full sm:w-72 p-1.5 rounded-xl border border-border bg-surface shadow-xl"
+        class="absolute start-0 top-full mt-2 z-30 w-full sm:w-72 p-1.5 rounded-xl border border-border bg-background shadow-xl"
       >
         <li v-for="file in CV_FILES" :key="file.format">
           <a

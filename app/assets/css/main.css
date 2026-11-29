@@ -8,8 +8,9 @@
    ============================================================================ */
 :root {
   --bg: #f7f9fc;
-  --surface: #ffffff;
-  --surface-elevated: #eff3f8;
+  /* Translucent so the page gradient shows through cards and panels */
+  --surface: rgb(255 255 255 / 0.55);
+  --surface-elevated: rgb(239 243 248 / 0.6);
   --border-subtle: #d6dfeb;
   --text-primary: #0b1017;
   --text-secondary: #475569;
@@ -37,8 +38,8 @@
 
 .dark {
   --bg: #0b1017;
-  --surface: #111923;
-  --surface-elevated: #172231;
+  --surface: rgb(17 25 35 / 0.5);
+  --surface-elevated: rgb(23 34 49 / 0.55);
   --border-subtle: #263445;
   --text-primary: #f3f6fa;
   --text-secondary: #a5b1c0;

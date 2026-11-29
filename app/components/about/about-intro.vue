@@ -1,6 +1,6 @@
 <template>
   <section
-    class="max-w-(--container-max) mx-auto px-5 lg:px-12 pt-8 md:pt-24 pb-10 md:pb-16"
+    class="relative isolate max-w-(--container-max) mx-auto px-5 lg:px-12 pt-8 md:pt-24 pb-10 md:pb-16"
   >
     <div
       class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 lg:gap-16 items-center"
@@ -35,8 +35,9 @@
         </ul>
       </div>
 
+      <!-- Desktop: portrait column. Mobile: faded backdrop behind the whole intro. -->
       <div
-        class="lg:col-span-4 flex justify-center lg:justify-end animate-about-portrait"
+        class="lg:col-span-4 flex justify-center lg:justify-end animate-about-portrait max-lg:absolute max-lg:inset-x-0 max-lg:top-0 max-lg:-z-10 max-lg:h-full max-lg:items-start max-lg:overflow-hidden max-lg:opacity-30 max-lg:pointer-events-none max-lg:[mask-image:linear-gradient(to_bottom,#000_55%,transparent)]"
       >
         <profile-avatar
           size="md"
