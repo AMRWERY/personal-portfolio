@@ -20,7 +20,7 @@
             class="flex items-center justify-center w-11 h-7 rounded-full transition-colors duration-(--duration-fast) ease-standard"
             :class="activeRoute === item.key ? 'bg-accent-soft' : ''"
           >
-            <LazyVAppIcon :name="item.icon" class="w-5 h-5" />
+            <LazyVAppIcon :name="item.icon" class="w-5 h-5" plain />
           </span>
           <span>{{ t(item.label) }}</span>
         </nuxt-link-locale>
