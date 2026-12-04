@@ -12,9 +12,9 @@
   --surface: rgb(255 255 255 / 0.55);
   --surface-elevated: rgb(239 243 248 / 0.6);
   --border-subtle: #d6dfeb;
-  --text-primary: #0b1017;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
+  --text-primary: #2a2420;
+  --text-secondary: #5c524a;
+  --text-muted: #7d7068;
   --accent-ink: #0d68b2;
   --accent-soft: #e6f4fe;
   --warning: #9a6309;
@@ -42,9 +42,9 @@
   --surface: rgb(255 255 255 / 0.035);
   --surface-elevated: rgb(255 255 255 / 0.06);
   --border-subtle: rgb(255 255 255 / 0.1);
-  --text-primary: #f1f5fb;
-  --text-secondary: #9aa8ba;
-  --text-muted: #667487;
+  --text-primary: #f3ece4;
+  --text-secondary: #b8ab9d;
+  --text-muted: #8a7f74;
   --accent-ink: #6bb8ee;
   --accent-soft: rgb(40 120 190 / 0.2);
   --warning: #e8b45d;
