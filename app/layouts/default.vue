@@ -17,6 +17,7 @@
 
       <LazyVScrollToTop />
       <VSoundHint />
+      <LazyVMascot />
     </div>
   </div>
 </template>

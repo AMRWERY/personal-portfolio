@@ -888,6 +888,19 @@
     "vSoundHint": {
       "message": "Click anywhere to play the music"
     },
+    "vMascot": {
+      "label": "Captain, the site mascot. Tap me!",
+      "line1": "Ahoy! Welcome aboard my portfolio!",
+      "line2": "Next stop: great Vue.js projects!",
+      "line3": "Adventure is out there. So is clean code!",
+      "line4": "Hire Amr and set sail together!",
+      "hero": "Ahoy! I'll show you around.",
+      "about": "Meet the captain behind the code.",
+      "work": "Here is the treasure: real projects!",
+      "capabilities": "This is what Amr can build.",
+      "experience": "A long voyage of experience.",
+      "contact": "Ready? Let's set sail together!"
+    },
     "vToggleSound": {
       "toggle": "Toggle sound",
       "soundOn": "Turn sound on",
