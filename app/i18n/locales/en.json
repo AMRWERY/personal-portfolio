@@ -32,6 +32,7 @@
       "secondaryCta": "Get in touch",
       "hireMe": "Hire me",
       "location": "Based in Cairo, Egypt",
+      "openToWork": "Open to new frontend opportunities",
       "greetingName": "Amr Mohamed"
     },
     "impactMetrics": {
@@ -54,6 +55,7 @@
     },
     "featuredProjects": {
       "lexusEgypt": {
+        "result": "Frontend owned end to end, from setup to launch",
         "categoryBadge": "Professional · Code95",
         "role": "Frontend Developer — Project Owner",
         "summary": "Owns the frontend from initial setup and architecture through UI development and API integration toward launch."
@@ -69,6 +71,7 @@
         "summary": "Dashboard with 100+ views, real-time updates, and report exports. Integrated with backend REST APIs and Laravel Echo."
       },
       "abdal": {
+        "result": "Visa, Mada and STC Pay payments integrated",
         "categoryBadge": "Professional · Saudi Arabia",
         "role": "Frontend Developer — Code95",
         "summary": "Saudi recruitment platform with Visa, Mada, and STC Pay integrations. Continuous UI bug fixing and feature enhancements."
@@ -758,6 +761,7 @@
       "viewFullExperience": "View full experience"
     },
     "featuredProjectCard": {
+      "result": "Result",
       "viewCaseStudy": "View case study"
     },
     "featuredWorkSection": {
@@ -820,6 +824,15 @@
       "work": "Work",
       "role": "Role:",
       "deliverable": "Deliverable:"
+    },
+    "caseStudyStory": {
+      "eyebrow": "THE STORY",
+      "title": "How it came together",
+      "problem": "The problem",
+      "approach": "My approach",
+      "challenge": "Technical challenge",
+      "outcome": "Outcome",
+      "learned": "What I would change next time"
     },
     "caseStudyMetrics": {
       "byTheNumbers": "BY THE NUMBERS",

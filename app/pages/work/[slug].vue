@@ -4,6 +4,8 @@
 
     <case-study-gallery :key="project.slug" :project="project" />
 
+    <case-study-story :project="project" />
+
     <section
       class="max-w-(--container-max) mx-auto px-5 lg:px-12 py-6 md:py-12"
     >

@@ -80,6 +80,8 @@ export interface ImpactMetric {
 
 export interface FeaturedProject {
   slug: string;
+  /** One-line outcome shown on the card; only facts already true of the project */
+  result?: LocalizedText;
   title: string;
   mediaLabel: string;
   categoryBadge: LocalizedText;
@@ -157,6 +159,12 @@ export interface CaseStudy {
   stack?: string[];
   /** Status / accuracy note shown under the contributions */
   note?: LocalizedText;
+  /** Optional story sections; each one renders only when it has text */
+  problem?: LocalizedText;
+  approach?: LocalizedText;
+  challenge?: LocalizedText;
+  outcome?: LocalizedText;
+  learned?: LocalizedText;
 }
 
 export interface WorkProject {

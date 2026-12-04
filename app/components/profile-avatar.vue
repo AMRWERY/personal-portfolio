@@ -2,7 +2,7 @@
   <!-- Compact circle (header, 28–32px): a tighter crop on the face so it stays recognisable -->
   <span
     v-if="variant === 'compact'"
-    class="hidden min-[480px]:flex w-7 h-7 md:w-8 md:h-8 rounded-full bg-accent-soft border border-accent/40 overflow-hidden items-center justify-center shrink-0 transition-transform duration-(--duration-fast) ease-standard group-hover:scale-105 motion-reduce:transition-none"
+    class="hidden min-[480px]:flex w-7 h-7 md:w-8 md:h-8 rounded-full overflow-hidden items-center justify-center shrink-0 transition-transform duration-(--duration-fast) ease-standard group-hover:scale-105 motion-reduce:transition-none"
   >
     <img
       v-if="showRealImage()"

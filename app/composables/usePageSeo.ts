@@ -4,7 +4,7 @@ interface PageSeoOptions {
   /** Full <title>, already localised (getter so it follows the language). */
   title: () => string;
   description: () => string;
-  /** Social preview image, site-relative (e.g. "/img/projects/Lexus.png"). Defaults to the portrait. */
+  /** Social preview image, site-relative (e.g. "/img/projects/Lexus.webp"). Defaults to the portrait. */
   image?: string;
   imageAlt?: () => string;
   type?: "website" | "article" | "profile";

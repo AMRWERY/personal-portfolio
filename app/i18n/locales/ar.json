@@ -32,6 +32,7 @@
       "secondaryCta": "تواصل معي",
       "hireMe": "وظّفني",
       "location": "مقيم في القاهرة، مصر",
+      "openToWork": "متاح لفرص جديدة في الفرونت إند",
       "greetingName": "عمرو محمد"
     },
     "impactMetrics": {
@@ -54,6 +55,7 @@
     },
     "featuredProjects": {
       "lexusEgypt": {
+        "result": "مالك الفرونت إند بالكامل، من التأسيس حتى الإطلاق",
         "categoryBadge": "احترافي · Code95",
         "role": "مطور واجهات أمامية — مالك التنفيذ",
         "summary": "تولي تطوير الواجهة الأمامية من التأسيس والبنية البرمجية وصولاً إلى بناء الصفحات وربط واجهات البرمجة حتى الإطلاق."
@@ -69,6 +71,7 @@
         "summary": "لوحة تحكم تضم أكثر من 100 شاشة وتحديثات فورية وتصدير التقارير مع تكامل REST API و Laravel Echo."
       },
       "abdal": {
+        "result": "دمج مدفوعات Visa وMada وSTC Pay",
         "categoryBadge": "احترافي · السعودية",
         "role": "مطور واجهات أمامية — Code95",
         "summary": "منصة توظيف واستقدام سعودية مع تكامل Visa و Mada و STC Pay وإصلاح الأعطال وتطوير المزايا."
@@ -757,6 +760,7 @@
       "viewFullExperience": "عرض الخبرة الكاملة"
     },
     "featuredProjectCard": {
+      "result": "النتيجة",
       "viewCaseStudy": "عرض دراسة الحالة"
     },
     "featuredWorkSection": {
@@ -819,6 +823,15 @@
       "work": "أعمالي",
       "role": "الدور:",
       "deliverable": "المخرج:"
+    },
+    "caseStudyStory": {
+      "eyebrow": "القصة",
+      "title": "كيف تم العمل",
+      "problem": "المشكلة",
+      "approach": "أسلوبي في الحل",
+      "challenge": "التحدي التقني",
+      "outcome": "النتيجة",
+      "learned": "ما الذي سأغيّره في المرة القادمة"
     },
     "caseStudyMetrics": {
       "byTheNumbers": "بالأرقام",

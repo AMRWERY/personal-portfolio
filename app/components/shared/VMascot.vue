@@ -6,13 +6,11 @@
   <div
     ref="root"
     class="mascot hidden lg:block fixed z-30 bottom-0 end-24 w-24 h-48 pointer-events-none"
-    :style="posStyle"
   >
     <Transition name="bubble">
       <p
         v-if="line"
-        :class="bubbleBelow ? 'top-full mt-1' : 'bottom-full mb-1'"
-        class="absolute end-0 w-max max-w-52 rounded-xl border border-border bg-background px-3 py-2 text-center text-label-sm font-medium text-text-primary shadow-lg"
+        class="absolute bottom-full mb-1 end-0 w-max max-w-52 rounded-xl border border-border bg-background px-3 py-2 text-center text-label-sm font-medium text-text-primary shadow-lg"
         role="status"
       >
         {{ line }}
@@ -25,22 +23,20 @@
       :class="{
         'is-hopping': hopping,
         'is-stretching': stretching,
-        'is-dragging': dragging,
       }"
+      :style="{ '--tx': tx, '--ty': ty }"
       :aria-label="t('ui.vMascot.label')"
       @click="poke"
-      @pointerdown="dragStart"
-      @pointermove="dragMove"
-      @pointerup="dragEnd"
-      @pointercancel="dragEnd"
     >
       <span class="mascot-shadow" aria-hidden="true" />
-      <img
-        src="/img/Monkey_D_Luffy.png"
-        alt=""
-        draggable="false"
-        class="mascot-img"
-      />
+      <span class="mascot-tilt" aria-hidden="true">
+        <img
+          src="/img/Monkey_D_Luffy.png"
+          alt=""
+          draggable="false"
+          class="mascot-img"
+        />
+      </span>
     </button>
   </div>
 </template>
@@ -59,6 +55,19 @@ const GUIDE_SECTIONS = [
 ] as const;
 
 const root = ref<HTMLElement>();
+const tx = ref(0); // -1..1: where the cursor is relative to him, horizontally
+const ty = ref(0); // -1..1: vertically
+
+// 3D tilt: he turns to face the cursor wherever it is on the screen
+useEventListener(window, "pointermove", (e: PointerEvent) => {
+  if (reducedMotion.value === "reduce" || !root.value) return;
+  const r = root.value.getBoundingClientRect();
+  if (r.width === 0) return;
+  const norm = (n: number) => Math.max(-1, Math.min(1, n));
+  tx.value = norm((e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2));
+  ty.value = norm((e.clientY - (r.top + r.height / 3)) / (window.innerHeight / 2));
+});
+
 const line = ref("");
 const hopping = ref(false);
 const stretching = ref(false);
@@ -140,94 +149,16 @@ const track = () => {
   }
 };
 
-onMounted(track);
+onMounted(() => {
+  track();
+});
 // Wait for the new page to mount before looking for its sections
 watch(
   () => route.path,
   () => setTimeout(track, 400),
 );
 
-// --- Drag & drop: drag him anywhere; the spot is remembered ---------------
-const POS_KEY = "mascot-pos";
-const DRAG_THRESHOLD = 5;
-const pos = ref<{ x: number; y: number } | null>(null);
-const dragging = ref(false);
-
-const posStyle = computed(() =>
-  pos.value
-    ? {
-        left: `${pos.value.x}px`,
-        top: `${pos.value.y}px`,
-        right: "auto",
-        bottom: "auto",
-        insetInlineEnd: "auto",
-      }
-    : undefined,
-);
-// Flip the bubble under him when he is near the top edge
-const bubbleBelow = computed(() => (pos.value?.y ?? Infinity) < 150);
-
-let grab: { x: number; y: number; ox: number; oy: number } | null = null;
-let suppressClick = false;
-
-const place = (x: number, y: number) => {
-  const el = root.value;
-  if (!el) return;
-  pos.value = {
-    x: Math.round(Math.min(Math.max(0, x), window.innerWidth - el.offsetWidth)),
-    y: Math.round(Math.min(Math.max(0, y), window.innerHeight - el.offsetHeight)),
-  };
-};
-
-const dragStart = (e: PointerEvent) => {
-  if (e.button !== 0 || !root.value) return;
-  const r = root.value.getBoundingClientRect();
-  grab = { x: e.clientX, y: e.clientY, ox: e.clientX - r.left, oy: e.clientY - r.top };
-  (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-};
-
-const dragMove = (e: PointerEvent) => {
-  if (!grab) return;
-  if (!dragging.value) {
-    if (Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < DRAG_THRESHOLD) return;
-    dragging.value = true;
-    line.value = "";
-  }
-  place(e.clientX - grab.ox, e.clientY - grab.oy);
-};
-
-const dragEnd = (e: PointerEvent) => {
-  if (!grab) return;
-  (e.currentTarget as HTMLElement).releasePointerCapture?.(e.pointerId);
-  grab = null;
-  if (!dragging.value) return;
-  dragging.value = false;
-  suppressClick = true; // the click that follows a drag is not a poke
-  play("hop");
-  try {
-    localStorage.setItem(POS_KEY, JSON.stringify(pos.value));
-  } catch {}
-};
-
-onMounted(() => {
-  try {
-    const saved = JSON.parse(localStorage.getItem(POS_KEY) ?? "null");
-    if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) {
-      place(saved.x, saved.y);
-    }
-  } catch {}
-});
-
-// Keep him on screen when the window shrinks
-useEventListener(window, "resize", () => {
-  if (pos.value) place(pos.value.x, pos.value.y);
-});
-
 const poke = () => {
-  if (suppressClick) {
-    suppressClick = false;
-    return;
-  }
   lineIndex = (lineIndex + 1) % 4;
   say(t(`ui.vMascot.line${lineIndex + 1}`), 2800);
   play("stretch");
@@ -247,6 +178,21 @@ onBeforeUnmount(() => {
   animation: mascotBob 3s ease-in-out infinite;
 }
 
+/* 3D: perspective on the button, tilt on the wrapper, so it never fights the
+   hop / stretch animations on the elements around it */
+.mascot-body {
+  perspective: 520px;
+}
+
+.mascot-tilt {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 85%;
+  transform: rotateY(calc(var(--tx, 0) * 24deg))
+    rotateX(calc(var(--ty, 0) * -10deg));
+  transition: transform 160ms ease-out;
+}
+
 .mascot-img {
   width: 100%;
   height: 100%;
@@ -257,6 +203,7 @@ onBeforeUnmount(() => {
 }
 
 .mascot-shadow {
+  translate: calc(var(--tx, 0) * -8px) 0;
   position: absolute;
   left: 18%;
   right: 18%;
@@ -265,17 +212,6 @@ onBeforeUnmount(() => {
   border-radius: 50%;
   background: rgb(0 0 0 / 0.2);
   filter: blur(3px);
-}
-
-.mascot-body {
-  touch-action: none;
-  cursor: grab;
-}
-
-.mascot-body.is-dragging {
-  cursor: grabbing;
-  animation: none;
-  transform: rotate(-6deg) scale(1.04);
 }
 
 .mascot-body.is-hopping {
@@ -329,6 +265,9 @@ onBeforeUnmount(() => {
   .mascot-body.is-hopping,
   .mascot-body.is-stretching {
     animation: none;
+  }
+  .mascot-tilt {
+    transition: none;
   }
   .bubble-enter-active,
   .bubble-leave-active {

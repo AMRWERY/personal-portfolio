@@ -57,9 +57,23 @@
         </div>
 
         <VWordReveal
-          class="text-body-sm text-text-secondary leading-relaxed mb-5 lg:mb-6"
+          class="text-body-sm text-text-secondary leading-relaxed mb-4"
           :text="t(project.summary)"
         />
+
+        <p
+          v-if="project.result"
+          class="flex items-start gap-2 mb-5 lg:mb-6 text-body-sm font-medium text-text-primary"
+        >
+          <LazyVAppIcon
+            name="lucide:circle-check"
+            class="w-4 h-4 mt-0.5 shrink-0 text-accent-ink"
+          />
+          <span>
+            <span class="sr-only">{{ t("ui.featuredProjectCard.result") }}: </span>
+            {{ t(project.result) }}
+          </span>
+        </p>
       </div>
 
       <div

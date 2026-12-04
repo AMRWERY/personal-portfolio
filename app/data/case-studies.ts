@@ -32,7 +32,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         "caption": "content.caseStudies.printPro.gallery.0.caption",
         "stageTitle": "content.caseStudies.printPro.gallery.0.stageTitle",
         "stageDescription": "content.caseStudies.printPro.gallery.0.stageDescription",
-        "screenshotSrc": "/img/projects/PrintPro-Storefront.png"
+        "screenshotSrc": "/img/projects/PrintPro-Storefront.webp"
       },
       {
         "icon": "lucide:layout-dashboard",
@@ -40,7 +40,7 @@ export const CASE_STUDIES: Record<string, CaseStudy> = {
         "caption": "content.caseStudies.printPro.gallery.1.caption",
         "stageTitle": "content.caseStudies.printPro.gallery.1.stageTitle",
         "stageDescription": "content.caseStudies.printPro.gallery.1.stageDescription",
-        "screenshotSrc": "/img/projects/PrintPro-Admin-Analytics.png"
+        "screenshotSrc": "/img/projects/PrintPro-Admin-Analytics.webp"
       }
     ],
     "stack": [

@@ -4,7 +4,7 @@ import { CASE_STUDIES } from "~/data/case-studies";
 const BASE_PROJECTS: WorkProject[] = [
   {
     "slug": "lexus-egypt",
-    "screenshotSrc": "/img/projects/Lexus.png",
+    "screenshotSrc": "/img/projects/Lexus.webp",
     "title": "Lexus Egypt — Official Website",
     "category": "professional",
     "featured": true,
@@ -33,7 +33,7 @@ const BASE_PROJECTS: WorkProject[] = [
   },
   {
     "slug": "toyota-egypt",
-    "screenshotSrc": "/img/projects/Toyota-Egypt.png",
+    "screenshotSrc": "/img/projects/Toyota-Egypt.webp",
     "title": "Toyota Egypt — Official Website",
     "category": "professional",
     "categoryBadge": "content.workProjects.toyotaEgypt.categoryBadge",
@@ -56,7 +56,7 @@ const BASE_PROJECTS: WorkProject[] = [
   },
   {
     "slug": "attijariwafa-bank",
-    "screenshotSrc": "/img/projects/Attijariwafa-Bank-Egypt.png",
+    "screenshotSrc": "/img/projects/Attijariwafa-Bank-Egypt.webp",
     "title": "Attijariwafa Bank Egypt",
     "category": "professional",
     "categoryBadge": "content.workProjects.attijariwafaBank.categoryBadge",
@@ -79,7 +79,7 @@ const BASE_PROJECTS: WorkProject[] = [
   },
   {
     "slug": "abdal",
-    "screenshotSrc": "/img/projects/Abdal-Human-Resources.png",
+    "screenshotSrc": "/img/projects/Abdal-Human-Resources.webp",
     "title": "Abdal — Recruitment Services Platform",
     "category": "professional",
     "categoryBadge": "content.workProjects.abdal.categoryBadge",
@@ -102,7 +102,7 @@ const BASE_PROJECTS: WorkProject[] = [
   },
   {
     "slug": "print-pro",
-    "screenshotSrc": "/img/projects/PrintPro-Storefront.png",
+    "screenshotSrc": "/img/projects/PrintPro-Storefront.webp",
     "title": "PrintPro — Printers & Copiers E-Commerce",
     "category": "freelance",
     "categoryBadge": "content.workProjects.printPro.categoryBadge",
@@ -291,7 +291,7 @@ const BASE_PROJECTS: WorkProject[] = [
   },
   {
     "slug": "al-quran",
-    "screenshotSrc": "/img/projects/Al-Quran.png",
+    "screenshotSrc": "/img/projects/Al-Quran.webp",
     "title": "Al-Quran — Quran Reader & Audio",
     "category": "personal",
     "categoryBadge": "content.workProjects.alQuran.categoryBadge",
@@ -346,7 +346,7 @@ const BASE_PROJECTS: WorkProject[] = [
   },
   {
     "slug": "cospora",
-    "screenshotSrc": "/img/projects/Cospora.png",
+    "screenshotSrc": "/img/projects/Cospora.webp",
     "title": "Cospora — Cosmetics Platform",
     "category": "personal",
     "categoryBadge": "content.workProjects.cospora.categoryBadge",
@@ -374,7 +374,7 @@ const BASE_PROJECTS: WorkProject[] = [
   },
   {
     "slug": "islam-app",
-    "screenshotSrc": "/img/projects/Islam-App-Quran.png",
+    "screenshotSrc": "/img/projects/Islam-App-Quran.webp",
     "title": "Islam App — Islamic Web Application",
     "category": "personal",
     "categoryBadge": "content.workProjects.islamApp.categoryBadge",
@@ -402,7 +402,7 @@ const BASE_PROJECTS: WorkProject[] = [
   },
   {
     "slug": "movie-app",
-    "screenshotSrc": "/img/projects/Movie-App.png",
+    "screenshotSrc": "/img/projects/Movie-App.webp",
     "title": "Movie App",
     "category": "personal",
     "categoryBadge": "content.workProjects.movieApp.categoryBadge",

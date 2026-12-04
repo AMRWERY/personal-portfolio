@@ -28,6 +28,19 @@
           :text="t(HERO_COPY.supporting, { years: YEARS_OF_EXPERIENCE })"
         />
 
+        <!-- Availability, right under the intro: answers "can I hire this person?" -->
+        <p
+          class="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-label-sm font-medium text-text-secondary"
+        >
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span
+              class="absolute inline-flex h-full w-full rounded-full bg-success opacity-60 animate-ping motion-reduce:animate-none"
+            />
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-success" />
+          </span>
+          {{ t(HERO_COPY.openToWork) }}
+        </p>
+
         <!-- Mobile inline location -->
         <div
           class="flex lg:hidden items-center gap-1.5 text-body-sm text-text-secondary"

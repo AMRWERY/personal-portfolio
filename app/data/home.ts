@@ -12,7 +12,7 @@ import { getProjectBySlug } from "~/data/work";
 export const PROFILE = {
   "name": "Amr Mohamed",
   "monogram": "AM",
-  "avatarSrc": "/img/personal-photo-ii.png",
+  "avatarSrc": "/img/personal-photo.png",
   "email": "amrmounir2@gmail.com",
   "phone": "+201022655742",
   "phoneDisplay": "+20 102 265 5742",
@@ -65,7 +65,8 @@ export const HERO_COPY = {
   "primaryCta": "content.heroCopy.primaryCta",
   "secondaryCta": "content.heroCopy.secondaryCta",
   "hireMe": "content.heroCopy.hireMe",
-  "location": "content.heroCopy.location"
+  "location": "content.heroCopy.location",
+  "openToWork": "content.heroCopy.openToWork"
 };
 
 /** Career start (April 2023); the experience figure updates itself every year. */
@@ -114,6 +115,7 @@ const FEATURED_BASE: FeaturedProject[] = [
     "slug": "lexus-egypt",
     "title": "Lexus Egypt — Official Website",
     "mediaLabel": "Lexus Egypt — Official Website",
+    "result": "content.featuredProjects.lexusEgypt.result",
     "status": "In progress",
     "categoryBadge": "content.featuredProjects.lexusEgypt.categoryBadge",
     "role": "content.featuredProjects.lexusEgypt.role",
@@ -154,6 +156,7 @@ const FEATURED_BASE: FeaturedProject[] = [
     "slug": "abdal",
     "title": "Abdal — Recruitment Services Platform",
     "mediaLabel": "Abdal Recruitment Platform",
+    "result": "content.featuredProjects.abdal.result",
     "categoryBadge": "content.featuredProjects.abdal.categoryBadge",
     "role": "content.featuredProjects.abdal.role",
     "summary": "content.featuredProjects.abdal.summary",

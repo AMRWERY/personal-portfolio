@@ -10,6 +10,8 @@
       ref="img"
       :src="source"
       :alt="alt"
+      loading="lazy"
+      decoding="async"
       class="absolute inset-0 w-full h-full object-cover transition-[opacity,scale] duration-(--duration-standard) group-hover:scale-[1.02]"
       :class="loaded ? 'opacity-100' : 'opacity-0'"
       @load="loaded = true"
@@ -25,7 +27,7 @@
 
 <script lang="ts" setup>
 const props = defineProps<{
-  /** Image URL (e.g. /img/projects/name.png). Without it the default background is shown. */
+  /** Image URL (e.g. /img/projects/name.webp). Without it the default background is shown. */
   src?: string;
   alt: string;
 }>();
