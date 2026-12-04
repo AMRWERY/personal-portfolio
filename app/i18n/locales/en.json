@@ -885,6 +885,14 @@
       "startAConversation": "Start a conversation",
       "title": "{title} — Case Study {'|'} Amr Mohamed"
     },
+    "vSoundHint": {
+      "message": "Click anywhere to play the music"
+    },
+    "vToggleSound": {
+      "toggle": "Toggle sound",
+      "soundOn": "Turn sound on",
+      "soundOff": "Turn sound off"
+    },
     "vToggleTheme": {
       "switchToLight": "Switch to light theme",
       "switchToDark": "Switch to dark theme",

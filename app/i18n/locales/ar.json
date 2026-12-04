@@ -884,6 +884,14 @@
       "startAConversation": "ابدأ المحادثة",
       "title": "{title} — دراسة حالة {'|'} عمرو محمد"
     },
+    "vSoundHint": {
+      "message": "اضغط في أي مكان لتشغيل الموسيقى"
+    },
+    "vToggleSound": {
+      "toggle": "تبديل الصوت",
+      "soundOn": "تشغيل الصوت",
+      "soundOff": "إيقاف الصوت"
+    },
     "vToggleTheme": {
       "switchToLight": "التبديل إلى المظهر الفاتح",
       "switchToDark": "التبديل إلى المظهر الداكن",

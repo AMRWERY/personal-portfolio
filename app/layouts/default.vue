@@ -16,6 +16,7 @@
       <BottomNav :active-route="activeRoute" />
 
       <LazyVScrollToTop />
+      <VSoundHint />
     </div>
   </div>
 </template>
