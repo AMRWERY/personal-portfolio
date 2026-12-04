@@ -1,16 +1,17 @@
 <template>
-  <!-- Site guide: Luffy waits at the bottom corner on desktop. On the home page
+  <!-- Site guide: Luffy waits at the bottom corner (above the bottom nav on
+       mobile, clear of the scroll-to-top button). On the home page
        he hops and comments whenever a new section scrolls into view; on other
        pages he greets you once per page. Click him for
        a rubbery stretch and a random quip. -->
   <div
     ref="root"
-    class="mascot hidden lg:block fixed z-30 bottom-0 end-24 w-24 h-48 pointer-events-none"
+    class="mascot fixed z-30 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] end-20 w-14 h-28 md:bottom-0 md:end-24 md:w-20 md:h-40 lg:w-24 lg:h-48 pointer-events-none"
   >
     <Transition name="bubble">
       <p
         v-if="line"
-        class="absolute bottom-full mb-1 end-0 w-max max-w-52 rounded-xl border border-border bg-background px-3 py-2 text-center text-label-sm font-medium text-text-primary shadow-lg"
+        class="absolute bottom-full mb-1 end-0 w-max max-w-44 md:max-w-52 rounded-xl border border-border bg-background px-3 py-2 text-center text-label-sm font-medium text-text-primary shadow-lg"
         role="status"
       >
         {{ line }}
