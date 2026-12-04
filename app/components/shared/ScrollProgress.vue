@@ -27,15 +27,14 @@ const onScroll = () => {
   if (!frame) frame = requestAnimationFrame(update);
 };
 
-onMounted(() => {
-  update();
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll, { passive: true });
+// Defaults to the window
+useEventListener(["scroll", "resize"], onScroll, {
+  passive: true,
 });
 
+onMounted(update);
+
 onBeforeUnmount(() => {
-  window.removeEventListener("scroll", onScroll);
-  window.removeEventListener("resize", onScroll);
   if (frame) cancelAnimationFrame(frame);
 });
 

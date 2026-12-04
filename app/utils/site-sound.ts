@@ -222,15 +222,15 @@ export const stopSound = (): void => {
   }, 500);
 };
 
-/** Pause while the tab is hidden; resume only if the sound is meant to play. */
+/**
+ * The music keeps playing while the tab is in the background. This only
+ * recovers if the browser paused it on its own: when the tab is visible again
+ * and the sound is meant to be on, resume whatever got suspended.
+ */
 export const setSoundVisible = (visible: boolean, enabled: boolean): void => {
-  if (!visible) {
-    song?.pause();
-    if (ctx) void ctx.suspend();
-  } else if (enabled && active) {
-    if (ctx) void ctx.resume();
-    if (song && !song.ended && song.volume > 0) void song.play().catch(() => {});
-  }
+  if (!visible || !enabled || !active) return;
+  if (ctx && ctx.state === "suspended") void ctx.resume();
+  if (song && song.paused && song.volume > 0) void song.play().catch(() => {});
 };
 
 export type SfxKind = "click" | "on";

@@ -70,14 +70,12 @@ import { PROFILE } from "~/data/home";
 const { locale, t } = useLocale();
 
 const currentYear = new Date().getFullYear();
+const reducedMotion = usePreferredReducedMotion();
 
 const scrollToTop = (): void => {
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
   window.scrollTo({
     top: 0,
-    behavior: prefersReducedMotion ? "auto" : "smooth",
+    behavior: reducedMotion.value === "reduce" ? "auto" : "smooth",
   });
 };
 </script>

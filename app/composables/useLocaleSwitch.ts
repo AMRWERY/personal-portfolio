@@ -2,9 +2,8 @@
 const SWITCH_DURATION_MS = 2000;
 const OVERLAY_FADE_IN_MS = 200;
 
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
-
 export const useLocaleSwitch = () => {
+  const reducedMotion = usePreferredReducedMotion();
   const { locale, locales, setLocale } = useI18n();
   const switchLocalePath = useSwitchLocalePath();
   // <VLocaleOverlay /> (ui layer) renders this state; each app mounts it in app.vue
@@ -19,10 +18,7 @@ export const useLocaleSwitch = () => {
       if (path) await navigateTo(path);
     };
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (prefersReducedMotion) {
+    if (reducedMotion.value === "reduce") {
       await applyLocale();
       return;
     }
@@ -31,10 +27,10 @@ export const useLocaleSwitch = () => {
     const startedAt = Date.now();
     overlay.show(code);
     try {
-      await wait(OVERLAY_FADE_IN_MS);
+      await promiseTimeout(OVERLAY_FADE_IN_MS);
       await applyLocale();
       await nextTick();
-      await wait(SWITCH_DURATION_MS - (Date.now() - startedAt));
+      await promiseTimeout(SWITCH_DURATION_MS - (Date.now() - startedAt));
     } finally {
       overlay.hide();
     }

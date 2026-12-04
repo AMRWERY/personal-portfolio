@@ -26,7 +26,7 @@ export default defineNuxtPlugin(() => {
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   if (!finePointer.matches) return;
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const reducedMotion = usePreferredReducedMotion();
   const motions = new Map<HTMLElement, Motion>();
   let frame = 0;
   let hovered: { card: HTMLElement | null; magnet: HTMLElement | null } = {
@@ -99,7 +99,7 @@ export default defineNuxtPlugin(() => {
       const py = event.clientY - rect.top;
       card.style.setProperty("--mx", `${px}px`);
       card.style.setProperty("--my", `${py}px`);
-      if (!reducedMotion.matches) {
+      if (reducedMotion.value !== "reduce") {
         // -1..1 from the card centre; rotateY follows x, rotateX is inverted y
         const nx = (px / rect.width - 0.5) * 2;
         const ny = (py / rect.height - 0.5) * 2;
@@ -107,7 +107,7 @@ export default defineNuxtPlugin(() => {
       }
     }
 
-    if (magnet && !reducedMotion.matches) {
+    if (magnet && reducedMotion.value !== "reduce") {
       const rect = magnet.getBoundingClientRect();
       const dx = event.clientX - (rect.left + rect.width / 2);
       const dy = event.clientY - (rect.top + rect.height / 2);

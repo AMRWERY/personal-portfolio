@@ -23,6 +23,7 @@ import type { Props } from "~/types/shared/VScrollToTop";
 const { t } = useLocale();
 
 const { y } = useWindowScroll();
+const reducedMotion = usePreferredReducedMotion();
 
 const props = withDefaults(defineProps<Props>(), {
   threshold: 300,
@@ -32,12 +33,9 @@ const props = withDefaults(defineProps<Props>(), {
 const isVisible = computed(() => y.value > props.threshold);
 
 const scrollToTop = (): void => {
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
   window.scrollTo({
     top: 0,
-    behavior: prefersReducedMotion ? "auto" : "smooth",
+    behavior: reducedMotion.value === "reduce" ? "auto" : "smooth",
   });
 };
 </script>

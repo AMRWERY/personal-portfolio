@@ -110,15 +110,13 @@ watch(
 // The check mark animates the active tab's width, which also shifts its
 // neighbours. Observing every tab keeps the pill glued to it for the whole
 // transition (and covers font loading / wrapping after mount).
-let resizeObserver: ResizeObserver | null = null;
+useResizeObserver(
+  () => (containerRef.value ? [containerRef.value, ...tabRefs.values()] : []),
+  measure,
+);
 
 onMounted(() => {
   measure();
-  resizeObserver = new ResizeObserver(measure);
-  if (containerRef.value) resizeObserver.observe(containerRef.value);
-  tabRefs.forEach((el) => resizeObserver?.observe(el));
   document.fonts?.ready.then(measure);
 });
-
-onBeforeUnmount(() => resizeObserver?.disconnect());
 </script>

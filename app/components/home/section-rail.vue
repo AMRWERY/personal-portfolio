@@ -42,29 +42,29 @@ const SECTIONS = [
 
 const active = ref(SECTIONS[0]!.id);
 
-let observer: IntersectionObserver | null = null;
-
+const targets = ref<HTMLElement[]>([]);
 onMounted(() => {
-  // The section crossing the middle band of the viewport is the active one
-  observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries.find((entry) => entry.isIntersecting);
-      if (visible) active.value = visible.target.id;
-    },
-    { rootMargin: "-45% 0px -50% 0px" },
+  targets.value = SECTIONS.map(({ id }) => document.getElementById(id)).filter(
+    (el): el is HTMLElement => el !== null,
   );
-  SECTIONS.forEach(({ id }) => {
-    const el = document.getElementById(id);
-    if (el) observer?.observe(el);
-  });
 });
 
-onBeforeUnmount(() => observer?.disconnect());
+// The section crossing the middle band of the viewport is the active one
+useIntersectionObserver(
+  targets,
+  (entries) => {
+    const visible = entries.find((entry) => entry.isIntersecting);
+    if (visible) active.value = visible.target.id;
+  },
+  { rootMargin: "-45% 0px -50% 0px" },
+);
+
+const reducedMotion = usePreferredReducedMotion();
 
 const scrollTo = (id: string) => {
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document
-    .getElementById(id)
-    ?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  document.getElementById(id)?.scrollIntoView({
+    behavior: reducedMotion.value === "reduce" ? "auto" : "smooth",
+    block: "start",
+  });
 };
 </script>

@@ -2,8 +2,8 @@ import { playSfx, setSoundVisible, startSound } from "~/utils/site-sound";
 
 /**
  * Wires the site audio to the visitor: music starts at the first gesture
- * (browsers refuse earlier), UI blips play on links and buttons, and audio
- * pauses while the tab is hidden.
+ * (browsers refuse earlier), UI blips play on links and buttons, and it
+ * keeps playing while the tab is in the background.
  */
 export default defineNuxtPlugin((nuxtApp) => {
   const { enabled, load } = useSound();
@@ -19,18 +19,20 @@ export default defineNuxtPlugin((nuxtApp) => {
       });
     }
 
-    const GESTURES = ["pointerdown", "keydown", "touchend"] as const;
-    const onGesture = () => {
-      if (!enabled.value) return; // keep listening: they may switch it on later
-      GESTURES.forEach((type) => window.removeEventListener(type, onGesture));
-      blocked.value = false;
-      void startSound();
-    };
-    GESTURES.forEach((type) =>
-      window.addEventListener(type, onGesture, { passive: true }),
+    const stopGesture = useEventListener(
+      window,
+      ["pointerdown", "keydown", "touchend"],
+      () => {
+        if (!enabled.value) return; // keep listening: they may switch it on later
+        stopGesture();
+        blocked.value = false;
+        void startSound();
+      },
+      { passive: true },
     );
 
-    document.addEventListener(
+    useEventListener(
+      document,
       "click",
       (event) => {
         if (!enabled.value) return;
@@ -43,8 +45,9 @@ export default defineNuxtPlugin((nuxtApp) => {
       { passive: true },
     );
 
-    document.addEventListener("visibilitychange", () =>
-      setSoundVisible(!document.hidden, enabled.value),
+    const visibility = useDocumentVisibility();
+    watch(visibility, (state) =>
+      setSoundVisible(state === "visible", enabled.value),
     );
   });
 });

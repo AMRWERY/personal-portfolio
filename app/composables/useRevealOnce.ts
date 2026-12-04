@@ -1,37 +1,18 @@
 import { type Ref } from "vue";
 
+/**
+ * Reveals a section once, the first time it scrolls into view. Visitors who
+ * prefer reduced motion see it straight away. The reduced-motion check waits
+ * for mount so the first client render matches the server's markup.
+ */
 export const useRevealOnce = (target: Ref<HTMLElement | null>) => {
-  const isVisible = ref(false);
-  let observer: IntersectionObserver | null = null;
+  const reducedMotion = usePreferredReducedMotion();
+  const mounted = useMounted();
+  const seen = useElementVisibility(target, { threshold: 0.12, once: true });
 
-  onMounted(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-      isVisible.value = true;
-      return;
-    }
-
-    if (!target.value) return;
-
-    observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          isVisible.value = true;
-          observer?.disconnect();
-          observer = null;
-        }
-      },
-      { threshold: 0.12 },
-    );
-
-    observer.observe(target.value);
-  });
-
-  onBeforeUnmount(() => {
-    observer?.disconnect();
-  });
+  const isVisible = computed(
+    () => seen.value || (mounted.value && reducedMotion.value === "reduce"),
+  );
 
   const revealClass = computed(() =>
     isVisible.value ? "reveal-group-in" : "reveal-group-out",

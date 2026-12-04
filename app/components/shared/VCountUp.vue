@@ -11,6 +11,7 @@
 </template>
 
 <script lang="ts" setup>
+import { TransitionPresets } from "@vueuse/core";
 import type { Props } from "~/types/shared/VCountUp";
 
 const props = withDefaults(defineProps<Props>(), {
@@ -32,8 +33,16 @@ const parts = computed(() => {
     : null;
 });
 
-// 0..1 progress. Starts at 1 so server render, no-JS and reduced motion all show the final value.
-const progress = ref(1);
+// 0..1 progress. Rests at 1 so server render, no-JS and reduced motion all show the final value.
+const reducedMotion = usePreferredReducedMotion();
+const target = ref(1);
+const instant = ref(false);
+const progress = useTransition(target, {
+  duration: () => props.duration,
+  delay: () => props.delay,
+  transition: TransitionPresets.easeOutCubic,
+  disabled: instant,
+});
 
 const shown = computed(() => {
   const p = parts.value;
@@ -42,36 +51,24 @@ const shown = computed(() => {
   return `${p.prefix}${current}${p.suffix}`;
 });
 
-const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+let armed = false;
 
-let frame = 0;
-let started = false;
+onMounted(async () => {
+  if (reducedMotion.value === "reduce" || !parts.value) return; // stay on the final value
 
-const run = (): void => {
-  started = true;
-  const t0 = performance.now() + props.delay;
-  const tick = (now: number) => {
-    const t = Math.min(Math.max((now - t0) / props.duration, 0), 1);
-    progress.value = easeOutCubic(t);
-    if (t < 1) frame = requestAnimationFrame(tick);
-  };
-  frame = requestAnimationFrame(tick);
-};
-
-onMounted(() => {
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduced || !parts.value) return; // stay on the final value
-
-  progress.value = 0; // safe: the section is still hidden until it is revealed
-  if (props.start) run();
+  // Jump to 0 without animating (safe: the section is hidden until revealed)
+  instant.value = true;
+  target.value = 0;
+  await nextTick();
+  instant.value = false;
+  armed = true;
+  if (props.start) target.value = 1;
 });
 
 watch(
   () => props.start,
   (start) => {
-    if (start && !started && progress.value === 0) run();
+    if (start && armed && target.value === 0) target.value = 1;
   },
 );
-
-onBeforeUnmount(() => cancelAnimationFrame(frame));
 </script>

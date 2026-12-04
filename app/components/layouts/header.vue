@@ -232,13 +232,13 @@ const toggleMobileMenu = (): void => {
   }
 };
 
-/** Esc closes; Tab / Shift+Tab stay inside the open sidebar (modal dialog). */
+// Esc closes the sidebar
+onKeyStroke("Escape", () => {
+  if (isMobileOpen.value) closeMobileMenu(true);
+});
+
+/** Tab / Shift+Tab stay inside the open sidebar (modal dialog). */
 const onDrawerKeydown = (event: KeyboardEvent): void => {
-  if (event.key === "Escape") {
-    event.stopPropagation();
-    closeMobileMenu(true);
-    return;
-  }
   if (event.key !== "Tab" || !drawerRef.value) return;
 
   const focusable = [
@@ -259,9 +259,12 @@ const onDrawerKeydown = (event: KeyboardEvent): void => {
   }
 };
 
-// Page behind the sidebar doesn't scroll while it is open
+// Page behind the sidebar doesn't scroll while it is open (released on unmount)
+const scrollLocked = useScrollLock(() =>
+  import.meta.client ? document.documentElement : null,
+);
 watch(isMobileOpen, (open) => {
-  document.documentElement.style.overflow = open ? "hidden" : "";
+  scrollLocked.value = open;
 });
 
 // Close on navigation, and if the screen grows to the desktop layout
@@ -278,7 +281,4 @@ watch(isTablet, (tablet) => {
   if (!tablet && isMobileOpen.value) closeMobileMenu(false);
 });
 
-onBeforeUnmount(() => {
-  document.documentElement.style.overflow = "";
-});
 </script>
