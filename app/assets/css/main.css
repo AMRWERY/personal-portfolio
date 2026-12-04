@@ -651,3 +651,101 @@ html {
 .glow-card:hover {
   --glow-alpha: 0.16;
 }
+
+/* ============================================================================
+   CURSOR FOLLOWER (plugins/cursor.client.ts)
+   Dot + trailing ring for mouse; tap ripple and drag dot for touch/pen.
+   ============================================================================ */
+.cursor-dot,
+.cursor-ring,
+.touch-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 9999px;
+  opacity: 0;
+  will-change: transform;
+}
+
+.cursor-dot,
+.touch-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--accent-ink);
+  transition: opacity var(--duration-fast) ease;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1.5px solid var(--accent-ink);
+  transition:
+    opacity var(--duration-standard) ease,
+    width var(--duration-panel) var(--ease-enter),
+    height var(--duration-panel) var(--ease-enter),
+    margin var(--duration-panel) var(--ease-enter),
+    background-color var(--duration-standard) ease;
+}
+
+.cursor-dot.is-on,
+.touch-dot.is-on {
+  opacity: 1;
+}
+.cursor-ring.is-on {
+  opacity: 0.7;
+}
+.cursor-ring.is-hover {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  background: color-mix(in srgb, var(--accent-ink) 14%, transparent);
+}
+.cursor-ring.is-down {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  opacity: 1;
+}
+
+/* Replace the arrow only once a real mouse has moved; text fields keep the I-beam */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+html.has-cursor :is(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea),
+html.has-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+.tap-ripple {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 9999px;
+  border: 2px solid var(--accent-ink);
+  background: color-mix(in srgb, var(--accent-ink) 18%, transparent);
+  animation: tapRipple 520ms var(--ease-enter) forwards;
+}
+@keyframes tapRipple {
+  from {
+    transform: scale(0.2);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-ring {
+    transition: opacity var(--duration-fast) ease;
+  }
+}
