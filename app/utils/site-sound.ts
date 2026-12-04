@@ -30,18 +30,8 @@ let running = false;
 const SONG_URL = "/audio/song.mp3";
 const SONG_VOLUME = 0.35;
 let song: HTMLAudioElement | null = null;
-let songAvailable: Promise<boolean> | null = null;
 /** True from startSound() until stopSound(): the visitor wants audio. */
 let active = false;
-
-const checkSong = async (): Promise<boolean> => {
-  try {
-    const res = await fetch(SONG_URL, { method: "HEAD" });
-    return res.ok && /audio|ogg|mpeg|octet-stream/.test(res.headers.get("content-type") ?? "");
-  } catch {
-    return false;
-  }
-};
 
 let fadeId: ReturnType<typeof setInterval> | undefined;
 const fadeSong = (to: number, done?: () => void) => {
@@ -58,8 +48,14 @@ const fadeSong = (to: number, done?: () => void) => {
   }, 60);
 };
 
-/** Returns false if the song could not start (missing file, blocked, error). */
-const playSong = async (): Promise<boolean> => {
+type SongResult = "playing" | "blocked" | "missing";
+
+/**
+ * play() is called synchronously (no await before it) so mobile browsers still
+ * count it as part of the visitor's tap. "blocked" = autoplay policy,
+ * "missing" = no/unsupported file (the synth takes over).
+ */
+const playSong = (): Promise<SongResult> => {
   try {
     if (!song) {
       song = new Audio(SONG_URL);
@@ -67,11 +63,18 @@ const playSong = async (): Promise<boolean> => {
       song.preload = "auto";
     }
     song.volume = 0;
-    await song.play();
-    fadeSong(SONG_VOLUME);
-    return true;
+    return song.play().then(
+      () => {
+        fadeSong(SONG_VOLUME);
+        return "playing" as const;
+      },
+      (error: unknown) =>
+        (error as DOMException)?.name === "NotAllowedError"
+          ? ("blocked" as const)
+          : ("missing" as const),
+    );
   } catch {
-    return false;
+    return Promise.resolve("missing");
   }
 };
 
@@ -181,29 +184,32 @@ const tick = () => {
 export const startSound = async (auto = false): Promise<boolean> => {
   const context = ensureContext();
   if (!context || !master) return false;
+  // Gesture-sensitive calls go first, synchronously, before any await
+  const resumed = context.resume().catch(() => {});
+  const songResult = playSong();
   if (auto) {
     // A blocked context never resolves resume(), so look at its state instead
-    void context.resume().catch(() => {});
     await new Promise((resolve) => setTimeout(resolve, 150));
-    if (context.state !== "running") return false;
-  } else if (context.state === "suspended") {
-    await context.resume();
+    if (context.state !== "running") {
+      void songResult.then((r) => r === "playing" && song?.pause());
+      return false;
+    }
+  } else {
+    await Promise.race([resumed, new Promise((r) => setTimeout(r, 1000))]);
   }
   active = true;
   master.gain.cancelScheduledValues(context.currentTime);
   master.gain.setValueAtTime(master.gain.value, context.currentTime);
   master.gain.linearRampToValueAtTime(MASTER_LEVEL, context.currentTime + 2);
 
-  songAvailable ??= checkSong();
-  if (await songAvailable) {
-    if (await playSong()) return true;
-    if (auto) {
-      active = false;
-      return false; // the song itself was blocked: wait for a gesture
-    }
+  const result = await songResult;
+  if (result === "playing") return active;
+  if (result === "blocked" && auto) {
+    active = false;
+    return false; // the song itself was blocked: wait for a gesture
   }
   if (active) startSynth(context);
-  return active;
+  return active && context.state === "running";
 };
 
 /** Fade out and pause everything so nothing runs while muted. */

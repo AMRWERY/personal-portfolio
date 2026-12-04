@@ -30,6 +30,7 @@
 import type { Props } from "~/types/shared/VToggle";
 
 const { t } = useLocale();
+
 const { enabled, toggle } = useSound();
 
 withDefaults(defineProps<Props>(), {

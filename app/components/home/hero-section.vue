@@ -56,7 +56,7 @@
         style="--hero-base: 200ms"
       >
         <div
-          class="grid grid-cols-1 sm:grid-cols-2 md:max-w-xl md:mx-auto lg:mx-0 lg:max-w-none lg:flex lg:flex-row lg:flex-wrap lg:items-center gap-3 sm:gap-4"
+          class="grid grid-cols-1 sm:grid-cols-3 md:max-w-2xl md:mx-auto lg:mx-0 lg:max-w-none lg:flex lg:flex-row lg:flex-wrap lg:items-center gap-3 sm:gap-4"
         >
           <LazyVButton
             to="/work"
@@ -72,7 +72,7 @@
           <LazyVButton
             to="/contact"
             variant="secondary"
-            class="w-full lg:w-auto sm:col-span-2 lg:col-span-1 md:py-4 md:text-body-md lg:py-3 lg:text-label-md"
+            class="w-full lg:w-auto md:py-4 md:text-body-md lg:py-3 lg:text-label-md"
           >
             <span>{{ t(HERO_COPY.hireMe) }}</span>
           </LazyVButton>

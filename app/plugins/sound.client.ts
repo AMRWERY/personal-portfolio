@@ -21,12 +21,17 @@ export default defineNuxtPlugin((nuxtApp) => {
 
     const stopGesture = useEventListener(
       window,
-      ["pointerdown", "keydown", "touchend"],
+      // Only real activation gestures: touch `pointerdown`/`touchstart` do not
+      // unlock audio on mobile (a scroll may follow); `click`/`touchend` do.
+      ["click", "touchend", "keydown"],
       () => {
         if (!enabled.value) return; // keep listening: they may switch it on later
-        stopGesture();
-        blocked.value = false;
-        void startSound();
+        // Stop listening only once audio really started, so a failed try retries
+        void startSound().then((started) => {
+          if (!started) return;
+          blocked.value = false;
+          stopGesture();
+        });
       },
       { passive: true },
     );
