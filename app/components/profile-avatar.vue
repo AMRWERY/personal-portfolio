@@ -28,18 +28,31 @@
         : 'w-80 sm:w-[380px] md:w-[480px] lg:w-[440px]'
     "
   >
-    <img
-      v-if="showRealImage()"
-      :src="src"
-      :alt="altText"
-      :width="size === 'md' ? 208 : 340"
-      :height="size === 'md' ? 260 : 425"
-      decoding="async"
-      :loading="size === 'md' ? 'lazy' : 'eager'"
-      :fetchpriority="size === 'md' ? 'auto' : 'high'"
-      class="absolute inset-0 w-full h-full object-cover object-center"
-      @error="hasImageError = true"
-    />
+    <!-- Two renders of the same portrait: a lighter gradient circle for light mode -->
+    <template v-if="showRealImage()">
+      <img
+        :src="lightSrc"
+        :alt="altText"
+        :width="size === 'md' ? 208 : 340"
+        :height="size === 'md' ? 260 : 425"
+        decoding="async"
+        :loading="size === 'md' ? 'lazy' : 'eager'"
+        :fetchpriority="size === 'md' ? 'auto' : 'high'"
+        class="absolute inset-0 w-full h-full object-cover object-center dark:hidden"
+        @error="hasImageError = true"
+      />
+      <img
+        :src="src"
+        :alt="altText"
+        :width="size === 'md' ? 208 : 340"
+        :height="size === 'md' ? 260 : 425"
+        decoding="async"
+        :loading="size === 'md' ? 'lazy' : 'eager'"
+        :fetchpriority="size === 'md' ? 'auto' : 'high'"
+        class="absolute inset-0 w-full h-full object-cover object-center hidden dark:block"
+        @error="hasImageError = true"
+      />
+    </template>
 
     <!-- Placeholder: the AM monogram inside the exact final frame -->
     <div
@@ -90,6 +103,9 @@ const props = withDefaults(defineProps<Props>(), {
 // Defaults come from the locale files so the alt text / role follow the language
 const altText = computed(() => props.alt ?? t("ui.profileAvatar.alt"));
 const roleText = computed(() => props.role ?? t("ui.profileAvatar.role"));
+
+// "/img/personal-photo.png" -> "/img/personal-photo-light.png"
+const lightSrc = computed(() => props.src.replace(/\.png$/, "-light.png"));
 
 const hasImageError = ref(false);
 
