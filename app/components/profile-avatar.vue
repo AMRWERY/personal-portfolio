@@ -6,11 +6,11 @@
   >
     <img
       v-if="showRealImage()"
-      src="/img/personal-photo.png"
+      src="/img/personal-photo-header.png"
       alt="personal-photo"
       width="32"
       height="32"
-      class="w-full h-full object-cover object-top max-w-none origin-[48%_22%] scale-[2.2]"
+      class="w-full h-full object-cover"
       @error="hasImageError = true"
     />
     <span v-else class="font-headline font-bold text-accent-ink text-label-sm">
