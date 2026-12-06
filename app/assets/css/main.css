@@ -7,11 +7,11 @@
    SEMANTIC THEME VARIABLES (LIGHT = Editorial Daylight, DARK = Midnight Editorial)
    ============================================================================ */
 :root {
-  --bg: #f7f9fc;
+  --bg: #f4f4f5;
   /* Translucent so the page gradient shows through cards and panels */
   --surface: rgb(255 255 255 / 0.55);
-  --surface-elevated: rgb(239 243 248 / 0.6);
-  --border-subtle: #d6dfeb;
+  --surface-elevated: rgb(234 234 237 / 0.7);
+  --border-subtle: #d9d9de;
   --text-primary: #2a2420;
   --text-secondary: #5c524a;
   --text-muted: #7d7068;
@@ -20,14 +20,12 @@
   --warning: #9a6309;
   --success: #1c7c54;
 
-  --grid-dot: rgb(11 16 23 / 0.09);
+  --grid-dot: rgb(20 20 25 / 0.08);
 
-  /* Page backdrop: soft translucent colour glows over a vertical gradient */
+  /* Page backdrop: soft neutral grey gradient with a faint highlight */
   --page-gradient:
-    radial-gradient(60rem 40rem at 90% -10%, rgb(86 180 248 / 0.22), transparent 60%),
-    radial-gradient(50rem 36rem at -10% 35%, rgb(139 108 247 / 0.14), transparent 60%),
-    radial-gradient(55rem 40rem at 100% 85%, rgb(52 211 190 / 0.14), transparent 60%),
-    linear-gradient(180deg, #f7f9fc 0%, #eaf1fa 55%, #f3f0fb 100%);
+    radial-gradient(60rem 40rem at 90% -10%, rgb(255 255 255 / 0.7), transparent 60%),
+    linear-gradient(180deg, #f6f6f7 0%, #ececee 55%, #f1f1f3 100%);
 
   /* Motion duration variables */
   --duration-fast: 140ms;
@@ -747,6 +745,25 @@ html.has-cursor [contenteditable="true"] {
 @media (prefers-reduced-motion: reduce) {
   .cursor-ring {
     transition: opacity var(--duration-fast) ease;
+  }
+}
+
+/* Stacked pages (home + about, mobile & tablet only).
+   Each section pins once its bottom reaches the bottom of the screen, and the next
+   section slides up over it like a page laid on top of the last one. --stack-top is
+   set per section by usePageStack(): it is negative for sections taller than the
+   screen so they can be read to the end before being covered. */
+@media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
+  .page-stack {
+    position: sticky;
+    top: var(--stack-top, 0px);
+    background: var(--color-background);
+  }
+
+  .page-stack-over {
+    border-start-start-radius: 1.5rem;
+    border-start-end-radius: 1.5rem;
+    box-shadow: 0 -14px 28px -12px rgb(0 0 0 / 0.45);
   }
 }
 
