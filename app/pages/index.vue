@@ -1,22 +1,25 @@
 <template>
-  <div>
-    <div id="section-hero"><hero-section /></div>
+  <div ref="stackRoot">
+    <div id="section-hero" class="page-stack"><hero-section /></div>
 
-    <impact-strip />
+    <div class="page-stack page-stack-over"><impact-strip /></div>
 
-    <div id="section-work"><featured-work-section /></div>
+    <div id="section-work" class="page-stack page-stack-over"><featured-work-section /></div>
 
-    <div id="section-capabilities"><capabilities-section /></div>
+    <div id="section-capabilities" class="page-stack page-stack-over"><capabilities-section /></div>
 
-    <div id="section-experience"><experience-preview-section /></div>
+    <div id="section-experience" class="page-stack page-stack-over"><experience-preview-section /></div>
 
-    <div id="section-contact"><skills-and-contact-section /></div>
+    <div id="section-contact" class="page-stack page-stack-over"><skills-and-contact-section /></div>
 
     <section-rail />
   </div>
 </template>
 
 <script lang="ts" setup>
+const stackRoot = ref<HTMLElement | null>(null);
+usePageStack(stackRoot);
+
 const { t } = useLocale();
 
 usePageSeo({

@@ -1,25 +1,30 @@
 <template>
-  <div>
-    <about-intro />
+  <div ref="stackRoot">
+    <div class="page-stack"><about-intro /></div>
 
-    <about-approach />
+    <div class="page-stack page-stack-over"><about-approach /></div>
 
-    <about-experience />
+    <div class="page-stack page-stack-over"><about-experience /></div>
 
-    <about-skills />
+    <div class="page-stack page-stack-over"><about-skills /></div>
 
-    <about-education-languages />
+    <div class="page-stack page-stack-over"><about-education-languages /></div>
 
-    <work-cta-section
-      :eyebrow="'ui.aboutPage.collaborate'"
-      :title="'ui.aboutPage.letsBuildSomethingReliableTogether'"
-      :description="'ui.aboutPage.whetherYouHaveAnUpcoming'"
-    />
+    <div class="page-stack page-stack-over">
+      <work-cta-section
+        :eyebrow="'ui.aboutPage.collaborate'"
+        :title="'ui.aboutPage.letsBuildSomethingReliableTogether'"
+        :description="'ui.aboutPage.whetherYouHaveAnUpcoming'"
+      />
+    </div>
   </div>
 </template>
 
 <script lang="ts" setup>
 import { YEARS_OF_EXPERIENCE } from "~/data/home";
+
+const stackRoot = ref<HTMLElement | null>(null);
+usePageStack(stackRoot);
 
 const { t } = useLocale();
 

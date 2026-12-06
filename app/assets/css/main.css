@@ -749,3 +749,22 @@ html.has-cursor [contenteditable="true"] {
     transition: opacity var(--duration-fast) ease;
   }
 }
+
+/* Stacked pages (home + about, mobile & tablet only).
+   Each section pins once its bottom reaches the bottom of the screen, and the next
+   section slides up over it like a page laid on top of the last one. --stack-top is
+   set per section by usePageStack(): it is negative for sections taller than the
+   screen so they can be read to the end before being covered. */
+@media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
+  .page-stack {
+    position: sticky;
+    top: var(--stack-top, 0px);
+    background: var(--color-background);
+  }
+
+  .page-stack-over {
+    border-start-start-radius: 1.5rem;
+    border-start-end-radius: 1.5rem;
+    box-shadow: 0 -14px 28px -12px rgb(0 0 0 / 0.45);
+  }
+}

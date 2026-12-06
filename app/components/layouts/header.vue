@@ -75,7 +75,12 @@
 
         <!-- Desktop Contact Action -->
         <div class="hidden md:block">
-          <LazyVButton to="/contact" variant="secondary" size="sm">
+          <LazyVButton
+            to="/contact"
+            :variant="activeRoute === 'contact' ? 'primary' : 'secondary'"
+            size="sm"
+            :aria-current="activeRoute === 'contact' ? 'page' : undefined"
+          >
             {{ t("ui.header.letsTalk") }}
           </LazyVButton>
         </div>
@@ -180,7 +185,13 @@
           <div
             class="shrink-0 p-5 border-t border-border pb-[max(1.25rem,env(safe-area-inset-bottom))]"
           >
-            <LazyVButton to="/contact" block @click="closeMobileMenu(false)">
+            <LazyVButton
+              to="/contact"
+              block
+              :variant="activeRoute === 'contact' ? 'primary' : 'secondary'"
+              :aria-current="activeRoute === 'contact' ? 'page' : undefined"
+              @click="closeMobileMenu(false)"
+            >
               {{ t("ui.header.letsTalk") }}
             </LazyVButton>
           </div>
