@@ -17,6 +17,7 @@
         </h1>
 
         <VWordReveal
+          immediate
           class="text-body-sm md:text-body-lg text-text-secondary max-w-2xl font-light leading-relaxed text-pretty"
           :text="t(ABOUT_INTRO.bio, { years: YEARS_OF_EXPERIENCE })"
         />

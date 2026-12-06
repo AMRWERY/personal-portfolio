@@ -70,6 +70,7 @@
       </div>
 
       <VWordReveal
+        immediate
         class="text-body-sm md:text-body-lg text-text-secondary font-light leading-relaxed text-pretty"
         :text="t(caseStudy?.intro ?? project.summary)"
       />

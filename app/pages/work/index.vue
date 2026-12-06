@@ -23,6 +23,7 @@
             {{ t("ui.workPage.selectedWork") }}
           </h1>
           <VWordReveal
+            immediate
             class="text-body-sm md:text-body-lg text-text-secondary font-light leading-relaxed"
             :text="t('ui.workPage.aSelectionOfProductionWork')"
           />

@@ -15,6 +15,7 @@
       </h1>
 
       <VWordReveal
+        immediate
         class="text-body-md md:text-body-lg text-text-secondary font-light text-pretty"
         :text="t('ui.contactPage.haveARoleProjectOr')"
       />

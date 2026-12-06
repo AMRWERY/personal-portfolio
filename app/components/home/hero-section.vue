@@ -24,6 +24,7 @@
         </h1>
 
         <VWordReveal
+          immediate
           class="font-body text-body-md lg:text-body-lg text-text-secondary max-w-2xl font-light leading-relaxed text-pretty"
           :text="t(HERO_COPY.supporting, { years: YEARS_OF_EXPERIENCE })"
         />
