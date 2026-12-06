@@ -10,7 +10,7 @@
       alt="personal-photo"
       width="32"
       height="32"
-      class="w-full h-full object-cover max-w-none [transform:translate(-18%,79%)_scale(2.6)]"
+      class="w-full h-full object-cover object-top max-w-none origin-[48%_22%] scale-[2.2]"
       @error="hasImageError = true"
     />
     <span v-else class="font-headline font-bold text-accent-ink text-label-sm">
@@ -37,7 +37,7 @@
       decoding="async"
       :loading="size === 'md' ? 'lazy' : 'eager'"
       :fetchpriority="size === 'md' ? 'auto' : 'high'"
-      class="absolute inset-0 w-full h-full object-cover [object-position:78%_top] dark:mix-blend-screen"
+      class="absolute inset-0 w-full h-full object-cover object-center"
       @error="hasImageError = true"
     />
 
